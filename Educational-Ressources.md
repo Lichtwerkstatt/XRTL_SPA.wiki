@@ -10,6 +10,8 @@
 * [React in 30 Minutes (YouTube)](https://www.youtube.com/watch?v=hQAHSlTtcmY&ab_channel=WebDevSimplified) (Follow-up in the Playlists)
 
 ## Socket.IO
+* [Getting started](https://socket.io/get-started/chat)
+* [Documentation](https://socket.io/docs/v4/)
 
 ## Three.JS
 
