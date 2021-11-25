@@ -24,6 +24,7 @@
 
 ### Milestone 3 (Summer 2022)
 * implementation of Quantum Experiment (Single QBit Computer)
+* UC2 Experiment?
 * full XR support
 * VideoChat via WebRTC
 * state management
