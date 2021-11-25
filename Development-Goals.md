@@ -31,9 +31,11 @@
 
 ## Setup
 * user accesses experiment via URL (JavaScript Bundle) 
+  * VM runs nodeJS in docker container
+  * open ports for HTTP/SocketIO
 * interactive virtual experiment on 3D canvas ([React Three Fiber](https://docs.pmnd.rs/react-three-fiber/getting-started/introduction) and [Drei](https://docs.pmnd.rs/drei/introduction))
 * interaction opens component specific react modals with control elements
   * components have hardware controlled and software controlled limits/restrictions
 * changes get communicated to "real" component and updated in own and other users ui
-* experiment returns to home state 
+* experiment returns to home state (timeout, shutoff)
 
