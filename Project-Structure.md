@@ -5,7 +5,7 @@ src
 │  ├─ assembly <- general experiment component definitions
 │  ├─ experiment <- experiment specific definitions
 │  └─ UI <- UI Elements
-└─ services
+└─ services <- app wide service definitions
 App.js <- old start point, used for debugging
 index.js <- entry point of App   
 ```
