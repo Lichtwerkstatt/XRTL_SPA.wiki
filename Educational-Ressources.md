@@ -14,6 +14,10 @@
 * [Documentation](https://socket.io/docs/v4/)
 
 ## Three.JS
+* [Examples and Documentation](https://threejs.org/)
+* [React Three Fiber Github](https://github.com/pmndrs/react-three-fiber)
+* [Introduction React Three Fiber](https://docs.pmnd.rs/react-three-fiber/tutorials/how-it-works)
+* [Fiber Drei Github & Documentation](https://github.com/pmndrs/drei)
 
 ## Git (GitHub)
 * [GitHub for Poets (YouTube)](https://www.youtube.com/watch?v=BCQHnlnPusY&t=16s&ab_channel=TheCodingTrain) the one and only tutorial playlist you need 🌈 
