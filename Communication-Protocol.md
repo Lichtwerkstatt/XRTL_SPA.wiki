@@ -13,7 +13,6 @@ used for control of experimental components, mostly Client to Component
   "control": "top", <- Control Element of Component (top/down for KM100)
   "command" : { 
     "steps" : 100, <- number of steps to turn
-    "rotation": 180 <- current rotation status
     }
 }
 ```
