@@ -3,17 +3,32 @@ The protocol is defined in the socket definition in /server/server.js
 ### connection /disconnect
 default messages by SocketIO, used by library
 
-### control
-used for control of experimental components
-Payload:
+### command
+used for control of experimental components, mostly Client to Component
 * Rotary Control
 ```json
 {
+  "userId" : "user1234", <- Id of user, who initiated command
   "component": "km100_1", <- Component Identifier
   "control": "top", <- Control Element of Component (top/down for KM100)
   "command" : { 
     "steps" : 100, <- number of steps to turn
     "rotation": 180 <- current rotation status
+    }
+}
+```
+* Every Component
+  * `getStatus` (userId, component)
+
+### status
+used for status feedback, response on `getStatus`, is send by default before and after every actuation based on `command`
+```json
+{
+  "component": "km100_1", <- Component Identifier
+  "status" : { 
+    "busy" : true or false <- status if component is doing stuff right now, disables UI element to prevent overloading
+    "top" : rotation status of top control
+    "bottom" : rotation status of bottom control
     }
 }
 ```
