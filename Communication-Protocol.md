@@ -2,6 +2,9 @@ The protocol is defined in the socket definition in /server/server.js
 
 ### connection /disconnect
 default messages by SocketIO, used by library
+* Server holds Id
+* emits message when user joined
+* emits message when user disconnected
 
 ### command
 used for control of experimental components, mostly Client to Component
