@@ -12,6 +12,7 @@
 ## Socket.IO
 * [Getting started](https://socket.io/get-started/chat)
 * [Documentation](https://socket.io/docs/v4/)
+* [Protocol](https://github.com/socketio/socket.io-protocol)
 
 ## Three.JS
 * [Examples and Documentation](https://threejs.org/)
