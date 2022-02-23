@@ -1,5 +1,14 @@
 The protocol is defined in the socket definition in /server/server.js
 
+### general protocol
+Detailed information about the underlying protocol may be needed for ESP implementation and can be found [here](https://github.com/socketio/socket.io-protocol). Short Summary:
+* Packages are sent in a websocket frame
+* Websocket frame is always of type "message" (exception: binary attachments)
+* First character encodes the engine.io package type
+* Second character encodes the socket.io package type
+* Optional next character encodes the number of attachments
+* Attachments are sent in a separate, following frame
+
 ### connection /disconnect
 default messages by SocketIO, used by library
 * Server holds Id
