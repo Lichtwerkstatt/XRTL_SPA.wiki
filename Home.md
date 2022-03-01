@@ -8,4 +8,5 @@ Welcome to the XRTL Single Application Page DevWiki
 * [[Communication Protocol]]
 
 ## XRTL in Application
-* [[Adapt Experiment]]
+* [[Add New Experiment]]
+* [[Integration Virtual 3D Setup]]
