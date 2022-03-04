@@ -40,7 +40,15 @@ used for control of experimental components, mostly Client to Component
 {
   "userId" : "user1234",
   "componentId" : "iris",
-  "command": { "position" : 50 } <- slider Position
+  "command" : { "position" : 50 } <- slider Position
+}
+```
+* Laser
+```json
+{
+  "userID" : "user1234",
+  "componentId" : "laser_1",
+  "command" : { "laser" : true } <- true: laser on; false: laser off
 }
 ```
 * ESP32Cam
