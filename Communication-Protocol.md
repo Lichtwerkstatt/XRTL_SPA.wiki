@@ -34,6 +34,7 @@ used for control of experimental components, mostly Client to Component
   "componentId": "KM100_1",
   "command" : "stop" <- aborts all rotations in progress
 }
+```
 * Slider Control
 ```json
 {
