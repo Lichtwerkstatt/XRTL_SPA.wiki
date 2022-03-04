@@ -52,7 +52,7 @@ used for control of experimental components, mostly Client to Component
   "command" : "getStatus"
 }
 ```
-    * `restart` (userId, component)
+  * `restart` (userId, component)
 ```json
 {
   "userId" : "user1234",
