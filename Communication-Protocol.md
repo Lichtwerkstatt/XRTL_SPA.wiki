@@ -58,6 +58,22 @@ used for control of experimental components, mostly Client to Component
   "command" : "stopStreaming"
 }
 ```
+```json
+{
+  "userId" : "uswer1234",
+  "componentId" : "ESP32Cam_1",
+  "controlId" : "pan",
+  "command" : { "position" : 180 }
+}
+```
+```json
+{
+  "userId" : "uswer1234",
+  "componentId" : "ESP32Cam_1",
+  "controlId" : "tilt",
+  "command" : { "position" : 0 }
+}
+```
 * Every Component
   * `getStatus` (userId, component)
 ```json
@@ -67,7 +83,7 @@ used for control of experimental components, mostly Client to Component
   "command" : "getStatus"
 }
 ```
-  ** `restart` (userId, component)
+  * `restart` (userId, component)
 ```json
 {
   "userId" : "user1234",
