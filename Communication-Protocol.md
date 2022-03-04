@@ -28,7 +28,7 @@ used for control of experimental components, mostly Client to Component
     }
 }
 ```
-*Slider Control
+* Slider Control
 ```json
 {
   "userId : "user1234",
