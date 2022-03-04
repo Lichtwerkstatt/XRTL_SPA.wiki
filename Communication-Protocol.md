@@ -28,6 +28,12 @@ used for control of experimental components, mostly Client to Component
     }
 }
 ```
+```json
+{
+  "userId" : "user1234",
+  "componentId": "KM100_1",
+  "command" : "stop" <- aborts all rotations in progress
+}
 * Slider Control
 ```json
 {
@@ -40,9 +46,17 @@ used for control of experimental components, mostly Client to Component
   * `getStatus` (userId, component)
 ```json
 {
-  "userId : "user1234",
+  "userId" : "user1234",
   "componentId" : "KM100_1",
-  "command": "getStatus"
+  "command" : "getStatus"
+}
+```
+  * `restart` (userId, component)
+```json
+{
+  "userId" : "user1234",
+  "componentId" : "KM100_1",
+  "command" : "restart" <- save current state and restart ESP
 }
 ```
 
