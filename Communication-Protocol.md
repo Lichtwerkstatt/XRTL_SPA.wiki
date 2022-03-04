@@ -38,9 +38,24 @@ used for control of experimental components, mostly Client to Component
 * Slider Control
 ```json
 {
-  "userId : "user1234",
+  "userId" : "user1234",
   "componentId" : "iris",
   "command": { "position" : 50 } <- slider Position
+}
+```
+* ESP32Cam
+```json
+{
+  "userId" : "user1234",
+  "componentId" : "ESP32Cam_1",
+  "command" : "startStreaming"
+}
+```
+```json
+{
+  "userId" : "user1234",
+  "componentId" : "ESP32Cam_1",
+  "command" : "stopStreaming"
 }
 ```
 * Every Component
@@ -52,7 +67,7 @@ used for control of experimental components, mostly Client to Component
   "command" : "getStatus"
 }
 ```
-  * `restart` (userId, component)
+  ** `restart` (userId, component)
 ```json
 {
   "userId" : "user1234",
