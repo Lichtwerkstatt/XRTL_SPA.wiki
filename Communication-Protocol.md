@@ -68,7 +68,7 @@ used for control of experimental components, mostly Client to Component
 ```
 ```json
 {
-  "userId" : "uswer1234",
+  "userId" : "user1234",
   "componentId" : "ESP32Cam_1",
   "controlId" : "tilt",
   "command" : { "position" : 0 }
