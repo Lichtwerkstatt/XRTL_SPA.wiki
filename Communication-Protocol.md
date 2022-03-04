@@ -28,6 +28,14 @@ used for control of experimental components, mostly Client to Component
     }
 }
 ```
+*Slider Control
+```json
+{
+  "userId : "user1234",
+  "componentId" : "iris",
+  "command": { "position" : 50 } <- slider Position
+}
+```
 * Every Component
   * `getStatus` (userId, component)
 
