@@ -38,6 +38,13 @@ used for control of experimental components, mostly Client to Component
 ```
 * Every Component
   * `getStatus` (userId, component)
+```json
+{
+  "userId : "user1234",
+  "componentId" : "KM100_1",
+  "command": "getStatus"
+}
+```
 
 ### status
 used for status feedback, response on `getStatus`, is send by default before and after every actuation based on `command`
