@@ -131,6 +131,7 @@ used to transmit images from components (cam) to server or from server to client
   "componentId":"ESP32Cam_1",
   "image":{"type":"Buffer","data":<binary image data>} <- image encoded as jpeg, uint8
 }
+```
 
 ### experiment
 used for first implementation test,
