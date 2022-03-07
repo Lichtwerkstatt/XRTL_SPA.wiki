@@ -22,7 +22,7 @@ used for control of experimental components, mostly Client to Component
 {
   "userId" : "user1234", <- Id of user, who initiated command
   "componentId": "km100_1", <- Component Identifier
-  "controlId": "top", <- Control Element of Component (top/down for KM100)
+  "controlId": "top", <- Control Element of Component (top/bottom for KM100)
   "command" : { 
     "steps" : 100, <- number of steps to turn
     }
