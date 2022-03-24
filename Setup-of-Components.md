@@ -1,0 +1,57 @@
+# Flash ESP32
+Before the program can be flashed onto the ESP32 controller, the available hardware needs to be declared via the following options:
+* **STEPPERCOUNT** _(number of steppers, maximum: 2)_
+* **SERVOCOUNT** _(number of servos, maximum: 2)_
+* **RELAISCOUNT** _(number of relais for example switching lasers, maximum: 2)_
+* **ISCAMERA** _(set to true if hardware is an ESP32Cam)_
+* **HASINFOLED** _(set to true if an info LED is installed)_
+
+Except for the camera, additional information needs to be considered for other components:
+* **Stepper Motor**
+  * unipolar, 4 coils, half step mode
+  * 4 pins need to be defined, 1 for each coil
+  * pins are named from A to D
+  * for 28BYJ-48 stepper: swap pins B and C
+* **Servo Motor**
+  * pin for control signal needs to be defined
+  * other settings need to be set after flashing (see settings)
+* **Relais**
+  * pin for control signal needs to be defined
+  * relais is open by default
+  * relais opens if connection is lost
+* **Info LED**
+  * pin for control signal needs to be defined
+  * number of LEDs need to be defined
+
+Once the ESP is prepared, additional settings need to be configured. If the hardware configuration for the ESP is unknown it can be queried via the serial interface by passing the command `"identify"` _(note that the quotation marks are mandatory, the command will be ignored otherwise)_.
+
+# Configure components
+The ESPs are using _LittleFS_ to store their configuration in a settings.txt file. This file can be flashed onto the ESP with external tools or configured via the serial interface using the command `"serial setup"` _(note that the quotation marks are mandatory)_. If the serial setup is used, all neccessary settings will be polled via the serial interface. After the setup is complete, the values will be stored and the ESP restarts with the new settings. The neccessary fields can be found in this section.
+###  General information
+each of the following fields needs to be configured for every ESP, they are vital for a normal function:
+* **SSID** -- WiFi SSID to which the ESP should connect
+* **password** -- WiFi password to which the ESP should connect
+* **socket IP** -- IP address of the socket server
+* **socket Port** -- Port of the socket server
+* **socket URL** -- URL of the socket server. standard: `/socket.io/?EIO=4`
+* **component ID** -- unique identifier of the ESP. ESP will only act on events if this ID is included. Two ESPs can't have the same ID.
+### Stepper Motor
+each of the following fields needs to be configured for every available stepper:
+* **control ID** -- name of the motor, ESP will identify the component by this. ID must be unique per ESP, even relais and servos must have different control IDs. Other ESPs can use identical control IDs for their components, though.
+* **accelleration** -- accelleration of the stepper in steps/s²
+* **speed** -- maximum speed of the stepper in steps/s
+* **current position** -- current position of the stepper. ESP will keep track of the steps but store them only if a proper restart is issued
+* **minimum position** -- lower bound of the stepper range. ESP will not allow the motor to be driven further than this
+* **maximum position** -- upper bound of the stepper range. ESP will not allow the motor to be driven further than this
+### Servo Motor
+each of the following fields needs to be configured for every available servo:
+* **control ID** -- name of the motor, ESP will identify the component by this. ID must be unique per ESP, even relais and stepper must have different control IDs. Other ESPs can use identical control IDs for their components, though.
+* **frequency** -- frequency of the control signal in Hz. Standard is 50 Hz.
+* **minimum duty** -- minimum duty time of the control signal in µs. Standard is 1000 µs.
+* **maximum duty** -- maximum duty time of the control signal in µs. Standard is 2000 µs.
+* **servo minimum** -- minimum integer, to which the control parameter should be mapped to. Standard is 0 degree.
+* **servo maximum** -- maximum integer, to which the control parameter should be mapped to. Standards are 90 and 180 degree.
+* **initilization** -- integer between servo minimum and servo maximum that the servo will be set to on start up.
+### Relais
+the following field needs to be configured for every available relais:
+* **control ID** -- name of the relais, ESP will identify the component by this. ID must be unique per ESP, even stepper and servos must have different control IDs. Other ESPs can use identical control IDs for their components, though.
