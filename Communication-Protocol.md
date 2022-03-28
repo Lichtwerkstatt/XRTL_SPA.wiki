@@ -136,3 +136,13 @@ used to transmit images from components (cam) to server or from server to client
 ### experiment
 used for first implementation test,
 maybe deprecated
+
+### error messages
+error emitted by components to signal unexpected behaviours
+```
+0: deserialization failed  <- unable to parse message
+1: field is null           <- could not find mandatory field or variable is _very_ poorly named
+2: wrong type              <- field is of wrong type
+3: value out of bounds     <- target value is not supported
+4: unknown command         <- controlId unknown or not supported by the component
+```
