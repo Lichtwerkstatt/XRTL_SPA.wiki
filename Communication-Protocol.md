@@ -145,4 +145,5 @@ error emitted by components to signal unexpected behaviours
 2: wrong type              <- field is of wrong type
 3: value out of bounds     <- target value is not supported
 4: unknown command         <- controlId unknown or not supported by the component
+5: component disconnected  <- unable to reach target component
 ```
