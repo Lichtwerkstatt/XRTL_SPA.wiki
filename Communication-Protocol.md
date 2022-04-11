@@ -16,15 +16,16 @@ default messages by SocketIO, used by library
 * emits message when user disconnected
 
 ### command
-used for control of experimental components, mostly Client to Component
+used for control of experimental components, mostly Client to Component.
+In general there are two type of commands: simple commands that apply to the component as a whole and complex commands that control a specific function. For a complex command the controlId as well as the intended value need to be provided. The admissible type and range of values depent on the controlId and will be evaluated by the component. For example the controlId for a relais accepts a boolean while a stepper motor would accept an integer in a specific range that might differ from the range of other steppers.
 * Rotary Control
 ```json
 {
   "userId" : "user1234", <- Id of user, who initiated command
   "componentId": "km100_1", <- Component Identifier
-  "controlId": "top", <- Control Element of Component (top/bottom for KM100)
   "command" : { 
-    "steps" : 100, <- number of steps to turn
+    "controlId": "top", <- Control Element of Component (top/bottom for KM100)
+    "val" : 100, <- number of steps to turn
     }
 }
 ```
@@ -43,12 +44,15 @@ used for control of experimental components, mostly Client to Component
   "command" : { "position" : 50 } <- slider Position
 }
 ```
-* Laser
+* Laser (power supply controlled via relais)
 ```json
 {
   "userID" : "user1234",
   "componentId" : "laser_1",
-  "command" : { "laser" : true } <- true: laser on; false: laser off
+  "command" : {
+    "controlId" : "greenLaser",
+    "val" : true <- true: laser on; false: laser off
+  } 
 }
 ```
 * ESP32Cam
@@ -70,16 +74,20 @@ used for control of experimental components, mostly Client to Component
 {
   "userId" : "user1234",
   "componentId" : "ESP32Cam_1",
-  "controlId" : "pan",
-  "command" : { "position" : 180 }
+  "command" : {
+    "controlId" : "pan",
+    "val" : 30
+  }
 }
 ```
 ```json
 {
   "userId" : "user1234",
   "componentId" : "ESP32Cam_1",
-  "controlId" : "tilt",
-  "command" : { "position" : 0 }
+  "command" : {
+    "controlId" : "tilt",
+    "val" : -30
+  }
 }
 ```
 * Every Component
