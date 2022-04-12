@@ -99,12 +99,12 @@ In general there are two type of commands: simple commands that apply to the com
   "command" : "getStatus"
 }
 ```
-  * `restart` (userId, component)
+  * `reset` (userId, component)
 ```json
 {
   "userId" : "user1234",
   "componentId" : "KM100_1",
-  "command" : "restart" <- save current state and restart ESP
+  "command" : "reset" <- save current state and restart ESP
 }
 ```
 
