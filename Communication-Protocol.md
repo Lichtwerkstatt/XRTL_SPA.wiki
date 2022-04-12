@@ -103,8 +103,16 @@ In general there are two type of commands: simple commands that apply to the com
 ```json
 {
   "userId" : "user1234",
-  "componentId" : "KM100_1",
+  "componentId" : "KM100_1" OR *,
   "command" : "reset" <- save current state and restart ESP
+}
+```
+  * `init` (userId, component)
+```json
+{
+  "userId" : "user1234",
+  "componentId" : "KM100_1" OR *,
+  "command" : "init" <- takes current state and set it as the new starting point
 }
 ```
 
