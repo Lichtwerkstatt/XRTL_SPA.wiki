@@ -18,7 +18,7 @@ default messages by SocketIO, used by library
 ### command
 used for control of experimental components, mostly Client to Component.
 In general there are two type of commands: simple commands that apply to the component as a whole and complex commands that control a specific function. For a complex command the controlId as well as the intended value need to be provided. The admissible type and range of values depent on the controlId and will be evaluated by the component. For example the controlId for a relais accepts a boolean while a stepper motor would accept an integer in a specific range that might differ from the range of other steppers.
-* Rotary Control
+* Rotary Control (stepper)
 ```json
 {
   "userId" : "user1234", <- Id of user, who initiated command
@@ -34,6 +34,17 @@ In general there are two type of commands: simple commands that apply to the com
   "userId" : "user1234",
   "componentId": "KM100_1",
   "command" : "stop" <- aborts all rotations in progress
+}
+```
+* Rotary control (servo)
+```json
+{
+  "userId" : "user1234",
+  "componentId" : "ESP32Cam_1",
+  "command" : {
+    "controlId" : "tilt",
+    "val" : -30 <- target value of servo
+  }
 }
 ```
 * Slider Control
@@ -75,8 +86,8 @@ In general there are two type of commands: simple commands that apply to the com
   "userId" : "user1234",
   "componentId" : "ESP32Cam_1",
   "command" : {
-    "controlId" : "pan",
-    "val" : 30
+    "controlId" : "gray",
+    "val" : "true" <- enables or disables gray filter
   }
 }
 ```
@@ -85,8 +96,18 @@ In general there are two type of commands: simple commands that apply to the com
   "userId" : "user1234",
   "componentId" : "ESP32Cam_1",
   "command" : {
-    "controlId" : "tilt",
-    "val" : -30
+    "controlId" : "frame size",
+    "val" : "XGA" <- available formats: UXGA(1600x1200), SXGA(1280x1024), XGA(1024x768), SVGA(800x600), VGA(640x480), QVGA(320x240), CIF(352x288)
+  }
+}
+```
+```json
+{
+  "userId" : "user1234",
+  "componentId" : "ESP32Cam_1",
+  "command" : {
+    "controlId" : "frame rate",
+    "val" : 15 <- cap frames per second, might drop lower depending on frame size and connection in reality
   }
 }
 ```
