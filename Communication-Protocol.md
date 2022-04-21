@@ -156,7 +156,7 @@ will be later used for inter-user chat
 Payload
 ```json
 {
-  "username": "beetlebum", <- username
+  "userId": "beetlebum", <- username
   "message": "Hello World!", <- message
   "color": "#bf9000", <- color of the username
 
