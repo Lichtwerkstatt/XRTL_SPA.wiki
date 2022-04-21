@@ -158,7 +158,7 @@ Payload
 {
   "username": "beetlebum", <- username
   "message": "Hello World!", <- message
-  "color": "#FFFF", <- color of the username
+  "color": "#bf9000", <- color of the username
 
 }
 ```
