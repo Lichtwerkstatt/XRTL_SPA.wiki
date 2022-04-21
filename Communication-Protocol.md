@@ -25,7 +25,7 @@ In general there are two type of commands: simple commands that apply to the com
   "componentId": "km100_1", <- Component Identifier
   "command" : { 
     "controlId": "top", <- Control Element of Component (top/bottom for KM100)
-    "val" : 100, <- number of steps to turn
+    "val" : 100 <- number of steps to turn
     }
 }
 ```
