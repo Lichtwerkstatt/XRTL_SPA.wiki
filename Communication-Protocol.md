@@ -87,7 +87,7 @@ In general there are two type of commands: simple commands that apply to the com
   "componentId" : "ESP32Cam_1",
   "command" : {
     "controlId" : "gray",
-    "val" : "true" <- enables or disables gray filter
+    "val" : true <- enables or disables gray filter
   }
 }
 ```
