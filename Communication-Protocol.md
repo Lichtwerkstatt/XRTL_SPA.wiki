@@ -185,5 +185,6 @@ error emitted by components to signal unexpected behaviours
 3: value out of bounds     <- target value is not supported
 4: unknown command         <- controlId unknown or not supported by the component
 5: component disconnected  <- unable to reach target component
-6: component busy          <- component is busy [up for discussion: code should be non blocking, new input is possible -- e.g. for stop commands]
+6: component busy          <- component is busy driving a motor and will ignore new movement commands
+                              [still answers to simple commands like stop and reset]
 ```
