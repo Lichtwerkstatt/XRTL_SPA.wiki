@@ -62,6 +62,9 @@ each of the following fields needs to be configured for every available stepper:
 * **current position** -- current position of the stepper. ESP will keep track of the steps but store them only if a proper restart is issued
 * **minimum position** -- lower bound of the stepper range. ESP will not allow the motor to be driven further than this
 * **maximum position** -- upper bound of the stepper range. ESP will not allow the motor to be driven further than this
+* **initialization** -- number of steps to go upon booting. Use to drive motor against hardware or switches to initialize position.
+                        Current position will be set to minimum position if <0 or to maximum position if >0.
+* **slider** -- boolean, switches control to relative values ranging from 0 to 100 if true
 ### Servo Motor
 each of the following fields needs to be configured for every available servo:
 * **control ID** -- name of the motor, ESP will identify the component by this. ID must be unique per ESP, even relais and stepper must have different control IDs. Other ESPs can use identical control IDs for their components, though.
