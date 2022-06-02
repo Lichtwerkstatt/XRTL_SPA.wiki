@@ -183,7 +183,7 @@ error emitted by components to signal unexpected behaviours
 1: field is null           <- could not find mandatory field or variable is _very_ poorly named
 2: wrong type              <- field is of wrong type
 3: value out of bounds     <- target value is not supported
-4: unknown command         <- controlId unknown or not supported by the component
+4: unknown key             <- key in a mandatory field could not be interpreted
 5: component disconnected  <- unable to reach target component
 6: component busy          <- component is busy driving a motor and will ignore new movement commands
                               [still answers to simple commands like stop and reset]
