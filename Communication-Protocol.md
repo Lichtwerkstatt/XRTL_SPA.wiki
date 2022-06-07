@@ -111,6 +111,19 @@ In general there are two type of commands: simple commands that apply to the com
   }
 }
 ```
+```json
+{
+  "userId" : "user1234",
+  "componentId" : "ESP32Cam_1",
+  "command" : {
+    "controlId" : "window", <- choose a specific window in highest resolution (1600x1200), overwritten bei frame size
+    "xOffset" : 300,        <- offset: origin of window
+    "yOffset" : 200,
+    "xLength" : 800,        <- length: size of window. Aspect ratio (4:3) needs to be conserved
+    "yLength" : 600  
+  }
+}
+```
 * Every Component
   * `getStatus` (userId, component)
 ```json
@@ -124,7 +137,7 @@ In general there are two type of commands: simple commands that apply to the com
 ```json
 {
   "userId" : "user1234",
-  "componentId" : "KM100_1" OR '*',
+  "componentId" : "KM100_1" OR '*',  wildcard that every component responds to -- use with caution
   "command" : "reset" <- save current state and restart ESP
 }
 ```
