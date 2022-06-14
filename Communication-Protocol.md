@@ -116,6 +116,26 @@ In general there are two type of commands: simple commands that apply to the com
   "userId" : "user1234",
   "componentId" : "ESP32Cam_1",
   "command" : {
+    "controlId" : "contrast",
+    "val" : -2 <- range: (-2,2)
+  }
+}
+```
+```json
+{
+  "userId" : "user1234",
+  "componentId" : "ESP32Cam_1",
+  "command" : {
+    "controlId" : "brightness",
+    "val" : -2 <- range: (-2,2)
+  }
+}
+```
+```json
+{
+  "userId" : "user1234",
+  "componentId" : "ESP32Cam_1",
+  "command" : {
     "controlId" : "window", <- choose a specific window in highest resolution (1600x1200), overwritten bei frame size
     "xOffset" : 300,        <- offset: origin of window
     "yOffset" : 200,
