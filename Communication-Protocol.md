@@ -144,6 +144,37 @@ In general there are two type of commands: simple commands that apply to the com
   }
 }
 ```
+digital pan, tilt and zoom:
+```json
+{
+  "userId" : "user1234",
+  "componentId" : "ESP32_cam",
+  "command" : {
+    "controlId" : "digital zoom",
+    "val" : -1  <- decrease zoom stage
+  }
+}
+```
+```json
+{
+  "userId" : "user1234",
+  "componentId" : "ESP32_cam",
+  "command" : {
+    "controlId" : "digital pan",
+    "val" : 1  <- pan to the right
+  }
+}
+```
+```json
+{
+  "userId" : "user1234",
+  "componentId" : "ESP32_cam",
+  "command" : {
+    "controlId" : "digital tilt",
+    "val" : 1 <- tilt upwards
+  }
+}
+```
 * Every Component
   * `getStatus` (userId, component)
 ```json
