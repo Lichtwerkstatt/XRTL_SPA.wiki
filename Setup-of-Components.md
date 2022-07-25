@@ -74,6 +74,7 @@ each of the following fields needs to be configured for every available servo:
 * **servo minimum** -- minimum integer, to which the control parameter should be mapped to. Standard is 0 degree.
 * **servo maximum** -- maximum integer, to which the control parameter should be mapped to. Standards are 90 and 180 degree.
 * **initilization** -- integer between servo minimum and servo maximum that the servo will be set to on start up.
+* **relative control** -- boolean, switches control from relative movement (true) to absolute angle values (false).
 ### Relay
 the following field needs to be configured for every available relais:
 * **control ID** -- name of the relais, ESP will identify the component by this. ID must be unique per ESP, even stepper and servos must have different control IDs. Other ESPs can use identical control IDs for their components, though.
