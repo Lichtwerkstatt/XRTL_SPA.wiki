@@ -227,12 +227,17 @@ Payload
 }
 ```
 
-### pic
-used to transmit images from components (cam) to server or from server to client
+### data
+used to transmit data (like images) from components (for example cam) to server or from server to client
 ```json
 {
   "componentId":"ESP32Cam_1",
-  "image":{"type":"Buffer","data":<binary image data>} <- image encoded as jpeg, uint8
+  "type": "image",
+  "dataId": ...,
+  "data": {
+     "type": "Buffer", 
+     "data": [...] <- image encoded as jpeg, uint8
+     }
 }
 ```
 
