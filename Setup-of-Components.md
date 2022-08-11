@@ -47,13 +47,17 @@ The ESPs are using _LittleFS_ to store their configuration in a settings.txt fil
 
 After the setup is complete, the values will be stored and the ESP restarts with the new settings. The neccessary fields can be found in this section.
 ###  General information
-each of the following fields needs to be configured for every ESP, they are vital for a normal function:
+The following fields can be configured for each ESP, they are vital for a normal function:
+* **enterprise WiFi** -- boolean, set to true if an enterprise level WiFi is used (for example eduroam)
 * **SSID** -- WiFi SSID to which the ESP should connect
+* **username** -- only needed for enterprise WiFi, used for authentication
+* **anonymous identity** -- only needed for enterprise WiFi, identity visible in the network
 * **password** -- WiFi password to which the ESP should connect
 * **socket IP** -- IP address of the socket server
 * **socket Port** -- Port of the socket server
 * **socket URL** -- URL of the socket server. standard: `/socket.io/?EIO=4`
 * **component ID** -- unique identifier of the ESP. ESP will only act on events if this ID is included. Two ESPs can't have the same ID.
+* **component Alias** -- alternative identifier of the ESP. ESP will listen to commands addressed to both ID and Alias and report its status seperately for each identifier. Use this option if two software components are combined in one hardware controler.
 ### Stepper Motor
 each of the following fields needs to be configured for every available stepper:
 * **control ID** -- name of the motor, ESP will identify the component by this. ID must be unique per ESP, even relais and servos must have different control IDs. Other ESPs can use identical control IDs for their components, though.
@@ -62,8 +66,7 @@ each of the following fields needs to be configured for every available stepper:
 * **current position** -- current position of the stepper. ESP will keep track of the steps but store them only if a proper restart is issued
 * **minimum position** -- lower bound of the stepper range. ESP will not allow the motor to be driven further than this
 * **maximum position** -- upper bound of the stepper range. ESP will not allow the motor to be driven further than this
-* **initialization** -- number of steps to go upon booting. Use to drive motor against hardware or switches to initialize position.
-                        Current position will be set to minimum position if <0 or to maximum position if >0.
+* **initialization** -- number of steps to drive upon booting. Use to drive motor against hardware or switches to initialize position. Current position will be set to minimum position if <0 or to maximum position if >0.
 * **slider** -- boolean, switches control to relative values ranging from 0 to 100 if true
 ### Servo Motor
 each of the following fields needs to be configured for every available servo:
