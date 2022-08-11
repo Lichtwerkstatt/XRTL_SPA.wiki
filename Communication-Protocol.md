@@ -144,13 +144,13 @@ In general there are two type of commands: simple commands that apply to the com
   }
 }
 ```
-digital pan, tilt and zoom:
+virtual pan, tilt and zoom:
 ```json
 {
   "userId" : "user1234",
   "componentId" : "ESP32_cam",
   "command" : {
-    "controlId" : "digital zoom",
+    "controlId" : "virtualZoom",
     "val" : -1  <- decrease zoom stage
   }
 }
@@ -160,7 +160,7 @@ digital pan, tilt and zoom:
   "userId" : "user1234",
   "componentId" : "ESP32_cam",
   "command" : {
-    "controlId" : "digital pan",
+    "controlId" : "virtualPan",
     "val" : 1  <- pan to the right
   }
 }
@@ -170,7 +170,7 @@ digital pan, tilt and zoom:
   "userId" : "user1234",
   "componentId" : "ESP32_cam",
   "command" : {
-    "controlId" : "digital tilt",
+    "controlId" : "virtualTilt",
     "val" : 1 <- tilt upwards
   }
 }
