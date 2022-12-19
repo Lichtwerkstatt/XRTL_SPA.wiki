@@ -16,4 +16,5 @@ Welcome to the XRTL Single Application Page DevWiki
 
 ## XRTL in Application
 * [[Add New Experiment]]
+* [[Add New Component]]
 * [[Integration Virtual 3D Setup]]
