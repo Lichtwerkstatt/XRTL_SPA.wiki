@@ -13,27 +13,22 @@ import { useAppContext } from "../../services/AppContext";
 import COMPNENT from "../UI/CtrlUnits/COMPONENT";
 import Window from "../UI/experimentUI/Window";
 import { useState } from "react";
-
 const COMPONENTCLASS = (props) => {
   const [lastChange, setLastChange] = useState(["", "", ""]);
   const [alertType, setAlertType] = useState("info");
   const [footer, setFooter] = useState(props.footer);
   var [alert, setAlert] = useState(false);
-
   const appCtx = useAppContext();
   const socketCtx = useSocketContext();
   const popupCtx = usePopUpContext();
-
   const handleCloseWindow = () => {
     appCtx.toggleSelectedComp(props.id)
   }
-
   const handleChangeFooter = (newFooter) => {
     var time = new Date();
     setLastChange([time.getHours(), time.getMinutes(), time.getSeconds(), time.getDay(), time.getMonth()])
     setFooter(newFooter);
   };
-
   const handleReset = () => {
     socketCtx.socket.emit("command", {
       userId: socketCtx.username,
@@ -41,12 +36,10 @@ const COMPONENTCLASS = (props) => {
       reset: true
     })
   }
-
   const handleInfo = () => {
     var timeNow = new Date();
     let difH, difMin, difSec = 0;
     alert = "";
-
     timeNow = [timeNow.getHours(), timeNow.getMinutes(), timeNow.getSeconds(), timeNow.getDay(), timeNow.getMonth()]
     if (lastChange[0] === "") {
       alert = "No last change detected!"
@@ -64,12 +57,10 @@ const COMPONENTCLASS = (props) => {
     } else {
       alert = "No last change detected!"
     }
-
     setAlert(alert);
     setAlertType("info");
     popupCtx.toggleShowPopUp(alert, alertType);
   }
-
   return (
     <Window
       header={props.title}
@@ -89,12 +80,10 @@ const COMPONENTCLASS = (props) => {
         footer={footer}
         newStatus={handleChangeFooter}
       />
-
     </Window>
   );
 };
 export default COMPONENTCLASS;
-
 `
 
 3. Change COMPONENTCLASS to the function name you want (don't forget to change the name of the export function in the last line).
