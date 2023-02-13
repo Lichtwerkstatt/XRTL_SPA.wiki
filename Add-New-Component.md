@@ -101,15 +101,16 @@ export default COMPONENTCLASS;
 3. Change COMPONENTCLASS to the function name you want (don't forget to change the name of the export function in the last line).
 4. Import the control unit or units from `/src/components/UI/CtrlUnits` as followed 
 `import COMPONENT from '../UI/CtrlUnits/COMPONENT';`
-5. Change then in the rteun statment the component or add new one. 
-`      <**Component**     //change the name into the imported component name
+5. Change then in the return statment the component or add new one. 
+```      <**Component**     //change the name into the imported component name
         component={props.controlId}
         led={props.LED}
         footer={footer}
         newStatus={handleChangeFooter}
       />
 //add here further components 
-//components must come before </Window>`
+//components must come before </Window>
+```
 
 6. Then go into the experiment file in the directory `/src/componeents/experiment/EXPERIMENT`
 7. Import the new component into the file
