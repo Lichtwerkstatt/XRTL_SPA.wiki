@@ -6,6 +6,7 @@
 ***
 1. Create a new file in `/src/components/assembly` and give the newly created file a name with the extension .js.
 2. Copy the following code into the newly created file.
+
 `import { useSocketContext } from '../../services/SocketContext';
 import { usePopUpContext } from '../../services/PopUpContext';
 import { useAppContext } from '../../services/AppContext';
