@@ -102,12 +102,13 @@ export default COMPONENTCLASS;
 4. Import the control unit or units from `/src/components/UI/CtrlUnits` as followed 
 `import COMPONENT from '../UI/CtrlUnits/COMPONENT';`
 5. Change then in the return statment the component or add new one. 
-```      <**Component**     //change the name into the imported component name
-        component={props.controlId}
-        led={props.LED}
-        footer={footer}
-        newStatus={handleChangeFooter}
-      />
+```
+<**Component**     //change the name into the imported component name
+   component={props.controlId}
+   led={props.LED}
+   footer={footer}
+   newStatus={handleChangeFooter}
+/>
 //add here further components 
 //components must come before </Window>
 ```
