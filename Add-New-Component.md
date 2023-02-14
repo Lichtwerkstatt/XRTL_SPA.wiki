@@ -5,7 +5,7 @@
 
 ***
 ## Description 
-1. Create a new file in `/src/components/assembly` and give the newly created file a name with the extension .js.
+1. Create a new file in `/src/components/assembly` and give it a name with the extension .js.
 2. Copy the following code into the newly created file.
 
 ```
@@ -99,10 +99,10 @@ export default **COMPONENTCLASS**;
 
 ```
 
-3. Change COMPONENTCLASS to the function name you want (don't forget to change the name of the export function in the last line).
-4. Import the control unit or units from `/src/components/UI/CtrlUnits` as followed 
+3. Change **COMPONENTCLASS** to the function name you want (don't forget to change the name of the export function in the last line).
+4. Import the control unit(s) from `/src/components/UI/CtrlUnits` as follows: 
 `import COMPONENT from '../UI/CtrlUnits/COMPONENT';`
-5. Change then in the return statment the component or add new one. 
+5. Then, in the return statement, change the component or add a new one. 
 ```
 <**Component**     //change the name into the imported component name
    component={props.controlId}
@@ -114,11 +114,11 @@ export default **COMPONENTCLASS**;
 //components must come before </Window>
 ```
 
-6. Then go into the experiment file in the directory `/src/componeents/experiment/EXPERIMENT`
-7. Import the new component into the file
+6. Then go into the experiment file in the directory `/src/componeents/experiment/EXPERIMENT`.
+7. Import the new component into the file as follows:
 `import COMPONENT from "../../assembly/COMPONENT";`
 8. Insert the following codeblock before `<\div>` and exchange the three dots with your settings 
- {props.selected.has('screen') && (
+ {props.selected.has('...') && (
         <COMPONENT
           title="..."
           controlId={'...'}
