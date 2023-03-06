@@ -12,11 +12,11 @@
 import { useSocketContext } from '../../services/SocketContext';
 import { usePopUpContext } from '../../services/PopUpContext';
 import { useAppContext } from '../../services/AppContext';
-import **COMPNENT **from '../UI/CtrlUnits/COMPONENT';
+import COMPNENT from '../UI/CtrlUnits/COMPONENT';
 import Window from '../UI/experimentUI/Window';
 import { useState } from 'react';
 
-const **COMPONENTCLASS **= (props) => {
+const COMPONENTCLASS = (props) => {
   const [lastChange, setLastChange] = useState(['', '', '']);
   const [alertType, setAlertType] = useState('info');
   const [footer, setFooter] = useState(props.footer);
