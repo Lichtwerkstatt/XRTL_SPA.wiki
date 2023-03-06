@@ -3,8 +3,8 @@
 
 ***
 # Instruction
-1. 1. Create a new file in `/src/components/assembly` and give it a name with the extension .js.
-2. Copy the following code into the newly created file.
+1. Create a new file in `/src/components/assembly` and give it a name with the extension .js.
+2. Copy the following code into the newly created file:
 
 ```
 import { useSocketContext } from '../../services/SocketContext';
@@ -98,5 +98,18 @@ export default COMPONENTCLASS;
 ```
 
 3. Change **COMPONENTCLASS** to the function name you want (don't forget to change the name of the export function in the last line).
-4. Import the control unit(s) from `/src/components/UI/CtrlUnits` as follows: 
-`import COMPONENT from '../UI/CtrlUnits/COMPONENT';`
+4. Navigate into the experiemnt file, which can be found in `/src/componeents/experiment/EXPERIMENT`
+5. Insert there the new component with the help of the following code before `<\div>`:
+``` 
+{props.selected.has('...') && (
+<COMPONENT
+    title="..."
+    controlId={'...'}
+    LED={'..'}
+    footer={footer}
+    top={...}
+    left={...}
+/>
+)}
+```
+6. Create a new file in the directory `/src/components/UI/CtrlUnits` and give it a name with the extension .js.
