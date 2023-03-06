@@ -4,7 +4,7 @@
 
 
 ***
-## Description 
+## Instruction
 1. Create a new file in `/src/components/assembly` and give it a name with the extension .js.
 2. Copy the following code into the newly created file.
 
@@ -114,7 +114,7 @@ export default COMPONENTCLASS;
 //components must come before </Window>
 ```
 
-6. Then go into the experiment file in the directory `/src/componeents/experiment/EXPERIMENT`.
+6. Then go into the experiment file in the directory `/src/components/experiment/EXPERIMENT`.
 7. Import the new component into the file as follows:
 `import COMPONENT from "../../assembly/COMPONENT";`
 8. Insert the following codeblock before `<\div>` and exchange the three dots with your settings 
