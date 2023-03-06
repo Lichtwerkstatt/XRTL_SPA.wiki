@@ -95,7 +95,7 @@ const COMPONENTCLASS = (props) => {
     </Window>
   );
 };
-export default **COMPONENTCLASS**;
+export default COMPONENTCLASS;
 
 ```
 
@@ -104,7 +104,7 @@ export default **COMPONENTCLASS**;
 `import COMPONENT from '../UI/CtrlUnits/COMPONENT';`
 5. Then, in the return statement, change the component or add a new one. 
 ```
-<**Component**     //change the name into the imported component name
+<Component     //change the name into the imported component name
    component={props.controlId}
    led={props.LED}
    footer={footer}
