@@ -16,4 +16,6 @@ index.js <- Entry point of App
 ```
 
 # Server
+```
 server.js <- entry point server side application
+```
