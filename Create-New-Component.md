@@ -113,3 +113,6 @@ export default COMPONENTCLASS;
 )}
 ```
 6. Create a new file in the directory `/src/components/UI/CtrlUnits` and give it a name with the extension .js.
+7. The following code can be seen as a base for delevoping a new component. Some templates for sliders, buttons etc. are already programmed and can be found the the `/src/components/UI/CtrlUnits` directory.
+8. After adjusting the window to your requirements/needs, it should appear when you click on the component. 
+* If not check if the controlId is consistent. 
