@@ -118,15 +118,17 @@ export default COMPONENTCLASS;
 7. Import the new component into the file as follows:
 `import COMPONENT from "../../assembly/COMPONENT";`
 8. Insert the following codeblock before `<\div>` and exchange the three dots with your settings 
-``` {props.selected.has('...') && (
-        <COMPONENT
-          title="..."
-          controlId={'...'}
-          LED={'..'}
-          footer={footer}
-          top={...}
-          left={...}
-        />
-      )}
+``` 
+{props.selected.has('...') && (
+<COMPONENT
+    title="..."
+    controlId={'...'}
+    LED={'..'}
+    footer={footer}
+    top={...}
+    left={...}
+/>
+)}
 ```
 9. Last but not least, you need to go into the mesh file that is in the same folder as the experiment.
+   9.1 
