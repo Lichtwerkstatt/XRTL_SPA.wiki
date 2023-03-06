@@ -2,12 +2,17 @@
 ```
 src
 ├─ components
-│  ├─ assembly <- general experiment component definitions
-│  ├─ experiment <- experiment specific definitions
+│  ├─ assembly <- General experiment component definitions
+│  ├─ experiment <- Experiment specific definitions + mesh file
 │  └─ UI <- UI Elements
-└─ services <- app wide service definitions
-App.js <- old start point, used for debugging
-index.js <- entry point of App   
+│     ├─ CSS <- Cascading Style Sheets of the component windows
+│     ├─ CtrlUnits <- Component windows
+│     ├─ experimentUI <- Important part of the app
+│     ├─ templates <- Templates for the component windows
+│     └─ windows <- Some other windows
+└─ services <- App wide service definitions
+App.js <- Includes all the React components
+index.js <- Entry point of App   
 ```
 
 # Server
