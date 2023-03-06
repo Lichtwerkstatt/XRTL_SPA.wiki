@@ -132,5 +132,5 @@ export default COMPONENTCLASS;
 ```
 9. Last but not least, you need to go into the mesh file that is in the same folder as the experiment.
 > You want to change a window of a component, then you have to change inside the `<group>` of a component the string behind ` props.toggleSelect();`
-> If you only want to change the window of a component, the string behind the `props.toggleSelect()` commands must be updated within `<group>` of a component.
-> If you want to add a brand new component then follow the instructions here.
+* If you only want to change the window of a component, the string behind the `props.toggleSelect()` commands must be updated within `<group>` of a component.
+* If you want to add a brand new component then follow the instructions here.
