@@ -85,7 +85,7 @@ const COMPONENTCLASS = (props) => {
       footer={footer}
       newStatus={handleChangeFooter}
     >
-      <**Component**
+      <Component
         component={props.controlId}
         led={props.LED}
         footer={footer}
