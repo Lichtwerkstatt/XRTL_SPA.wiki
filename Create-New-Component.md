@@ -6,7 +6,7 @@
 1. Create a new file in `/src/components/assembly` and give it a name with the extension .js.
 2. Copy the following code into the newly created file:
 
-```json
+```
 import COMPONENTfrom '../UI/CtrlUnits/COMPONENTZ';
 import Window from '../UI/experimentUI/Window';
 
