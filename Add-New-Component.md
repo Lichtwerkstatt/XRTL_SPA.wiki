@@ -9,93 +9,40 @@
 2. Copy the following code into the newly created file.
 
 ```
-import { useSocketContext } from '../../services/SocketContext';
-import { usePopUpContext } from '../../services/PopUpContext';
-import { useAppContext } from '../../services/AppContext';
-import COMPNENT from '../UI/CtrlUnits/COMPONENT';
+import COMPONENTfrom '../UI/CtrlUnits/COMPONENTZ';
 import Window from '../UI/experimentUI/Window';
-import { useState } from 'react';
 
-const COMPONENTCLASS = (props) => {
-  const [lastChange, setLastChange] = useState(['', '', '']);
-  const [alertType, setAlertType] = useState('info');
-  const [footer, setFooter] = useState(props.footer);
-  var [alert, setAlert] = useState(false);
-
-  const appCtx = useAppContext();
-  const socketCtx = useSocketContext();
-  const popupCtx = usePopUpContext();
-
-  const handleCloseWindow = () => {
-    appCtx.toggleSelectedComp(props.id)
-  }
-
-  const handleChangeFooter = (newFooter) => {
-    var time = new Date();
-    setLastChange([time.getHours(), time.getMinutes(), time.getSeconds(), time.getDay(), time.getMonth()])
-    setFooter(newFooter);
-  };
-
-  const handleReset = () => {
-    socketCtx.socket.emit('command', {
-      userId: socketCtx.username,
-      controlId: props.controlId,
-      reset: true
-    })
-  }
-
-  const handleInfo = () => {
-    var timeNow = new Date();
-    let difH, difMin, difSec = 0;
-    alert = '';
-
-    timeNow = [timeNow.getHours(), timeNow.getMinutes(), timeNow.getSeconds(), timeNow.getDay(), timeNow.getMonth()]
-    if (lastChange[0] === '') {
-      alert = 'No last change detected!'
-    } else if (timeNow[0] > lastChange[0]) {
-      difH = timeNow[0] - lastChange[0];
-      alert = 'Last change is more than ' + difH + ' h ago!'
-    } else if (timeNow[0] === lastChange[0] && timeNow[1] === lastChange[1] && timeNow[2] > lastChange[2]) {
-      difSec = timeNow[2] - lastChange[2]
-      alert = 'Last change is ' + difSec + ' s ago!'
-    } else if (timeNow[0] === lastChange[0] && timeNow[1] > lastChange[1]) {
-      difMin = timeNow[1] - lastChange[1]
-      alert = 'Last change is more than ' + difMin + ' min ago!'
-    } else if (timeNow[3] > lastChange[3] || timeNow[4] > lastChange[4]) {
-      alert = 'Last change is more than 24 h ago!'
-    } else {
-      alert = 'No last change detected!'
-    }
-
-    setAlert(alert);
-    setAlertType('info');
-    popupCtx.toggleShowPopUp(alert, alertType);
-  }
-
+const COPONENTCLASS = (props) => {
   return (
     <Window
+      id={props.id} //OR {props.controlId} -> use props.id if your component has more than one controlId, else props.id
+      componentList={[props.controlId]} //OR {[props.controlId, props.controlId2]} -> insert all the controlIds into the lsit
       header={props.title}
       top={props.top}
       left={props.left}
-      width='1000px'
-      height='430px'
-      onClose={handleCloseWindow}
-      onReset={handleReset}
-      onInfo={handleInfo}
-      footer={footer}
-      newStatus={handleChangeFooter}
-    >
-      <Component
-        component={props.controlId}
-        led={props.LED}
-        footer={footer}
-        newStatus={handleChangeFooter}
-      />
+      height='240px'
+      width='250px'
+      background={KM100_Background}
 
+    >
+      <RotaryCtrl
+        rotation={props.rotationTop}
+        component={props.controlIdTop}
+        led={props.LED}
+        top='20'
+        left='160'
+      />
+      <RotaryCtrl
+        rotation={props.rotationBottom}
+        component={props.controlIdBottom}
+        led={props.LED}
+        top='50'
+        left='160'
+      />
     </Window>
   );
 };
-export default COMPONENTCLASS;
+export default COPONENTCLASS;
 
 ```
 
