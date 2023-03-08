@@ -14,7 +14,7 @@ const COPONENTCLASS = (props) => {
   return (
     <Window
       id={props.id} //OR {props.controlId} -> use props.id if your component has more than one controlId, else props.id
-      componentList={[props.controlId]} //OR {[props.controlId, props.controlId2]} -> insert all the controlIds into the list
+      componentList={[props.controlId]} //OR {[props.controlId, props.controlId2]} <- insert all the controlIds into the list
       header={props.title}
       top={props.top}
       left={props.left}
