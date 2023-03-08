@@ -16,29 +16,26 @@ const COPONENTCLASS = (props) => {
   return (
     <Window
       id={props.id} //OR {props.controlId} -> use props.id if your component has more than one controlId, else props.id
-      componentList={[props.controlId]} //OR {[props.controlId, props.controlId2]} -> insert all the controlIds into the lsit
+      componentList={[props.controlId]} //OR {[props.controlId, props.controlId2]} -> insert all the controlIds into the list
       header={props.title}
       top={props.top}
       left={props.left}
       height='240px'
       width='250px'
-      background={KM100_Background}
-
     >
-      <RotaryCtrl
-        rotation={props.rotationTop}
-        component={props.controlIdTop}
+      <COMPONENT
+        component={props.controlId}
         led={props.LED}
         top='20'
         left='160'
       />
-      <RotaryCtrl
-        rotation={props.rotationBottom}
-        component={props.controlIdBottom}
+//Inserte here more components if necessary
+   {/*<COMPONENT_2
+        component={props.controlId2}
         led={props.LED}
         top='50'
         left='160'
-      />
+      /> */}
     </Window>
   );
 };
