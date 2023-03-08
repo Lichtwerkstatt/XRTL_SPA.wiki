@@ -72,51 +72,26 @@ export default COPONENTCLASS;
 8. Create a new file in the directory `/src/components/UI/CtrlUnits` and give it a name with the extension .js.
 9. The following code can be seen as a base for developing a new component. Some templates for example for sliders, buttons etc. are already programmed and can be found the the `/src/components/UI/CtrlUnits` directory.
 ```
-import { createTheme, ThemeProvider} from '@mui/material';
+import { ThemeProvider } from '@mui/material/styles';
 import { useSocketContext } from "../../../services/SocketContext";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
+import { theme } from '../templates/Theme.js';
 
-
-const COMPONENTCtrl = (props) => {
- //Define variables here
+const COMPONENTCTRL = (props) => {
+    //Define your variables here 
 
     const socketCtx = useSocketContext();
 
-    const theme = createTheme({
-        palette: {
-            mode: 'dark',
-            primary: {
-                light: '#01bd7d',
-                main: '#01bd7d',
-                dark: '#01bd7d',
-                contrastText: '#01bd7d',
-            },
-        }
-    })
-   
     useEffect(() => {
         const status = (payload) => {
             if (payload.controlId === props.component) {
-                //Handle of the status of switches, sliders,...
+                setOnlineStatus(true)
+                setSwitch(payload.status.isOn)
             }
         }
 
-        //For setting the footer of a window
-        const footer = (payload) => {
-            if (payload.controlId === props.component) {
-                props.newStatus(String(payload.status))
-            }
-        }
+        //Insert here all socket.on & socket.emit events 
 
-        //Sends a command to the server to get the current footer
-        const getFooter = (payload) => {
-            if (payload.controlId === props.component) {
-                setOnlineStatus(payload.online)
-                props.newStatus(String(payload.status))
-            }
-        }
-
-         //Sends a command to the server to get the current status
         socketCtx.socket.emit("command", {
             userId: socketCtx.username,
             controlId: props.component,
@@ -127,29 +102,19 @@ const COMPONENTCtrl = (props) => {
 
         socketCtx.socket.on("status", status);
 
-        socketCtx.socket.on('footer', footer)
-
-        socketCtx.socket.on('getFooter', getFooter);
-
-        //Reduce the server trafic
         return () => {
             socketCtx.socket.removeAllListeners('status', status)
-            socketCtx.socket.removeAllListeners('footer', footer)
-            socketCtx.socket.removeAllListeners('getFooter', getFooter)
         }
         //Comment needed to prevent a warning
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [socketCtx.socket]);
 
-    if (setting) {
-        return (
-            <ThemeProvider theme={theme}>
-                {/* Write here your html code for designing the window of a component */}
-            </ThemeProvider>
-        )
-    }
+    return (
+        <ThemeProvider theme={theme}>
+            {/* Write here your html code for designing the window of a component */}
+        </ThemeProvider>
+    )
 }
-export default COMPONENTCtrl;
 ```
 10. After adjusting the window to your requirements/needs, it should appear when you click on the component. 
   If not check if the controlId is consistent. 
