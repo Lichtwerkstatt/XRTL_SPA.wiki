@@ -17,187 +17,14 @@ default messages by SocketIO, used by library
 
 ### command
 used for control of experimental components, mostly Client to Component.
-In general there are two type of commands: simple commands that apply to the component as a whole and complex commands that control a specific function. For a complex command the controlId as well as the intended value need to be provided. The admissible type and range of values depent on the controlId and will be evaluated by the component. For example the controlId for a relais accepts a boolean while a stepper motor would accept an integer in a specific range that might differ from the range of other steppers.
-* Rotary Control (stepper)
+Every command holds the unique controlId of the module it is directed at followed by the command itself which can hold several key value pairs. Each key controls a specific function of the module and the control keys a module can interprete depend on the module type. A list of available module types and their respective control keys can be found in the [XRTL Hardware wiki](https://github.com/Lichtwerkstatt/XRTL_Hardware/wiki/home).
 ```json
 {
-  "userId" : "user1234", <- Id of user, who initiated command
-  "componentId": "km100_1", <- Component Identifier
-  "command" : { 
-    "controlId": "top", <- Control Element of Component (top/bottom for KM100)
-    "val" : 100 <- number of steps to turn
-    }
-}
-```
-```json
-{
-  "userId" : "user1234",
-  "componentId": "KM100_1",
-  "command" : "stop" <- aborts all rotations in progress
-}
-```
-* Rotary control (servo)
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "ESP32Cam_1",
-  "command" : {
-    "controlId" : "tilt",
-    "val" : -30 <- target value of servo
+  "controlId":"km100_bottom", <- specifies motor
+  "command": {
+    "moveTo": 3300,           <- move to absolute step position 3300
+    "hold": true,             <- keep motor powered after movement
   }
-}
-```
-* Slider Control
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "iris",
-  "command" : { "position" : 50 } <- slider Position
-}
-```
-* Laser (power supply controlled via relais)
-```json
-{
-  "userID" : "user1234",
-  "componentId" : "laser_1",
-  "command" : {
-    "controlId" : "greenLaser",
-    "val" : true <- true: laser on; false: laser off
-  } 
-}
-```
-* ESP32Cam
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "ESP32Cam_1",
-  "command" : "startStreaming"
-}
-```
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "ESP32Cam_1",
-  "command" : "stopStreaming"
-}
-```
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "ESP32Cam_1",
-  "command" : {
-    "controlId" : "gray",
-    "val" : true <- enables or disables gray filter
-  }
-}
-```
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "ESP32Cam_1",
-  "command" : {
-    "controlId" : "frame size",
-    "val" : "XGA" <- available formats: UXGA(1600x1200), SXGA(1280x1024), XGA(1024x768), SVGA(800x600), VGA(640x480), QVGA(320x240), CIF(352x288)
-  }
-}
-```
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "ESP32Cam_1",
-  "command" : {
-    "controlId" : "frame rate",
-    "val" : 15 <- cap frames per second, might drop lower depending on frame size and connection in reality
-  }
-}
-```
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "ESP32Cam_1",
-  "command" : {
-    "controlId" : "contrast",
-    "val" : -2 <- range: (-2,2)
-  }
-}
-```
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "ESP32Cam_1",
-  "command" : {
-    "controlId" : "brightness",
-    "val" : -2 <- range: (-2,2)
-  }
-}
-```
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "ESP32Cam_1",
-  "command" : {
-    "controlId" : "window", <- choose a specific window in highest resolution (1600x1200), overwritten bei frame size
-    "xOffset" : 300,        <- offset: origin of window
-    "yOffset" : 200,
-    "xLength" : 800,        <- length: size of window. Aspect ratio (4:3) needs to be conserved
-    "yLength" : 600  
-  }
-}
-```
-virtual pan, tilt and zoom:
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "ESP32_cam",
-  "command" : {
-    "controlId" : "virtualZoom",
-    "val" : -1  <- decrease zoom stage
-  }
-}
-```
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "ESP32_cam",
-  "command" : {
-    "controlId" : "virtualPan",
-    "val" : 1  <- pan to the right
-  }
-}
-```
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "ESP32_cam",
-  "command" : {
-    "controlId" : "virtualTilt",
-    "val" : 1 <- tilt upwards
-  }
-}
-```
-* Every Component
-  * `getStatus` (userId, component)
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "KM100_1",
-  "command" : "getStatus"
-}
-```
-  * `reset` (userId, component)
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "KM100_1" OR '*',  wildcard that every component responds to -- use with caution
-  "command" : "reset" <- save current state and restart ESP
-}
-```
-  * `init` (userId, component)
-```json
-{
-  "userId" : "user1234",
-  "componentId" : "KM100_1" OR '*',
-  "command" : "init" <- takes current state and set it as the new starting point
 }
 ```
 
@@ -205,11 +32,11 @@ virtual pan, tilt and zoom:
 used for status feedback, response on `getStatus`, is send by default before and after every actuation based on `command`
 ```json
 {
-  "componentId": "km100_1", <- Component Identifier
+  "controlId": "km100_top", <- Component Identifier
   "status" : { 
     "busy" : true or false <- status if component is doing stuff right now, disables UI element to prevent overloading
-    "top" : rotation status of top control
-    "bottom" : rotation status of bottom control
+    "absolute" : 350,      <- motor position on absolute scale (e.g. steps for stepper)
+    "relative" : 90        <- motor position on relative scale (as percentage of overall range)
     }
 }
 ```
@@ -254,6 +81,6 @@ error emitted by components to signal unexpected behaviours
 3: value out of bounds     <- target value is not supported
 4: unknown key             <- key in a mandatory field could not be interpreted
 5: component disconnected  <- unable to reach target component
-6: component busy          <- component is busy driving a motor and will ignore new movement commands
-                              [still answers to simple commands like stop and reset]
+6: component busy          <- component has not yet finished handling the last command
+                              [will still respond to some commands like stop, reset or getStatus]
 ```
