@@ -5,7 +5,7 @@
 - Apply Rotation and Scale Transforms
 - Export as *.GLB
 - use npm component [gltfjsx](https://github.com/pmndrs/gltfjsx) to build React JSX component based on GLB File  
-`npx gltfjsx model.glb -k`
+`npx gltfjsx model.glb -k -s`
 
 ## Integration into SPA
 - copy js file into `src/components/experiment/YourNewExperiment`
@@ -18,21 +18,23 @@
 ## Make Virtual Experiment interactive
 - add pointerDown method into `<group>` of object  
 ```javascript
-onPointerDown={(e) => {
-  e.stopPropagation();
-  props.toggleSelect("KM100_1");
-}}
+<group
+ onPointerDown={(e) => {
+   e.stopPropagation();
+   props.toggleSelect("My_Element_1");
+ }}
+>
 ```
 - open `<mesh>` tag and integrate highlight-material if element is selected  
 ```javascript
-{props.selected.has("KM100_1") ? (
+{props.selected.has("My_Element_1") ? (
   <meshStandardMaterial color="#00ff00" transparent opacity={0.7} />
   ) : (
-  <meshBasicMaterial color="#222222" opacity={1.0} />
+  <meshStandardMaterial color="#222222" opacity={1.0} />
   )}
 ```
 - add descriptive tag into object `<group>`
 ```javascript
-{props.showTags && <DescriptiveTag position={[0, 1, 0]} title="Reference Mirror" description="KM100 Double Rotary Control" />}
+{props.showTags && <DescriptiveTag position={[0, 1, 0]} title="My Element" description="Description of My Element" />}
 ```
 
