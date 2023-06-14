@@ -25,7 +25,7 @@
  }}
 >
 ```
-- open `<mesh>` tag and integrate highlight-material if element is selected  
+- open `<mesh>` tag and integrate highlight-material if the element is selected  
 ```javascript
 {props.selected.has("My_Element_1") ? (
   <meshStandardMaterial color="#00ff00" transparent opacity={0.7} />
@@ -33,8 +33,17 @@
   <meshStandardMaterial color="#222222" opacity={1.0} />
   )}
 ```
-- add descriptive tag into object `<group>`
+- add a descriptive tag into object `<group>`
 ```javascript
-{props.showTags && <DescriptiveTag position={[0, 1, 0]} title="My Element" description="Description of My Element" />}
+<group>
+{props.showTags && 
+ <DescriptiveTag
+   position={[0, 1, 0]}
+   title="My Element"
+   description="Description of My Element"
+ />
+}
+...
+</group>
 ```
 
