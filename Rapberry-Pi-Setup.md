@@ -6,7 +6,13 @@
 5. Choose the appropriate SD card under "CHOOSE SD CARD" if it is not already selected.
 6. Then click on "WRITE". When finished, remove the SD card and insert it into the Raspberry Pi.
 
-
+# Updating the Operating System
+1. Update the package list <br>
+`sudo apt update`
+2. Upgrade to the latest packages <br>
+`sudo apt upgrade`
+3.  Perform a distribution upgrade <br>
+`sudo apt dist-upgrade`
 
 # Libary Setup
 1. Open a console and type in the following to download the latest Node.js version:<br>
