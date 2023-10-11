@@ -9,7 +9,8 @@
 ***
 
 # Updating the Operating System
-* Once the Raspberry Pi has been freshly installed, the operating system and distributions should be updated. The commands and their benefits are listed below.
+* Once the Raspberry Pi has been freshly installed, the operating system and distributions should be updated. <br>
+The commands and their benefits are listed below.
 1. Update the package list <br>
 `sudo apt update`
 2. Upgrade to the latest packages <br>
