@@ -38,7 +38,25 @@ The commands and their benefits are listed below.
 5. Whether Git has been successfully installed can be checked with ... <br>
 `git --version`
 
+6. Finally, Nginx has to be installed with <br>
+`sudo apt install nginx`
+To check whether this was successful, enter 
+`nginx -v`
+
 ***
+# Create a Reverse Proxy to host the Web Application
+* To access the React app via the Raspberry Pi's IP address, you will need to set up a reverse proxy using Nginx. This should already be installed as described in the Library Setup section. 
+
+1. Enable Nginx so that it automatically starts if the server restarts. <br>
+`sudo systemctl enable nginx`
+2. Open the file `default` under the following file path: <br>
+`sudo nano /etc/nginx/sites-available/default`
+3. In this file, change what is after `server_name_` and put the IP of your Raspberry Pi instead
+4. Save the file and exit.
+5. Restart thze webserver <br>
+`sudo service nginx restart`
+6. Test if everthing is working probatly with the command 
+`systemctl status nginx`
 
 # Clone GitHub Repository
 1. Clone GitHub repository after Git has been successfully installed with the command: <br>
