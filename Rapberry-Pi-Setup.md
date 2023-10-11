@@ -58,9 +58,20 @@ To check whether this was successful, enter
 6. Test if everthing is working probatly with the command 
 `systemctl status nginx`
 
+***
+
 # Clone GitHub Repository
 1. Clone GitHub repository after Git has been successfully installed with the command: <br>
 `git clone https://github.com/Lichtwerkstatt/XRTL_SPA.git`
 2. Change the branch within the repository with:
 `git checkout NAME` <br>
 If the name of the branch is not known, all branch names can be displayed with `git branch`
+
+***
+
+# Installing the Dependies of the XRTL React App and the Server
+1. Navigate with `cd` to the working directory where the folder XRTL is located.
+2. Then navigate with `cd .\client` to the folder of the React app.
+3. After that install or update the dependencies with `npm install`
+4. Then go back to the main folder with `cd ..`, and then change to the `server `folder with `cd .\server`
+5. Repeat the installation or update of the dependencies there with `npm install`.
