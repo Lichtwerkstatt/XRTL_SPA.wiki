@@ -1,3 +1,12 @@
+# Installation of Operating System
+1. Install Raspberry Pi Imager ([https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/)) on computer with SD card reader or hub with SD card reading capability.
+2. Insert mini SD card of or for the Raspberry Pi into the card reader.
+3. Start the Raspberry Pi Imager on your computer.
+4. Select "Raspberrry PI OS (32 bit)" under "SELECT OS" within the programme.
+5. Choose the appropriate SD card under "SELECT" if it is not already selected.
+6. Then click on "WRITE". When finished, remove the SD card and insert it into the Raspberry Pi.
+
+
 
 # Libary Setup
 1. Open a console and type in the following to download the latest Node.js version:<br>
