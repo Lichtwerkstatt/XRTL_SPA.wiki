@@ -1,4 +1,4 @@
-1. Open a console and type in the following to download the latest Node.js version:
+1. Open a console and type in the following to download the latest Node.js version:<br>
 `curl -sSL https://deb.nodesource.com/setup_18.x | sudo bash -`
 
 2. To install Node.js, the following must be entered:
