@@ -14,7 +14,7 @@ Welcome to the XRTL Single Application Page DevWiki
 * [[Communication Protocol]]
 
 ## XRTL in Application
-* [[[Rapberry Pi Setup]]
+* [[Rapberry Pi Setup]]
 * [[Add New Experiment]]
 * [[Add New Component]]
 * [[Create New Component]]
