@@ -3,7 +3,7 @@
 2. Insert mini SD card of or for the Raspberry Pi into the card reader.
 3. Start the Raspberry Pi Imager on your computer.
 4. Select "Raspberrry PI OS (32 bit)" under "CHOOSE OS" within the programme.
-5. Choose the appropriate SD card under "CHOOSE SD CARD" if it is not already selected.
+5. Choose the appropriate SD card under "CHOOSE STORAGE" if it is not already selected.
 6. Then click on "WRITE". When finished, remove the SD card and insert it into the Raspberry Pi.
 
 ***
@@ -21,42 +21,21 @@ The commands and their benefits are listed below.
 ***
 
 # Libary Setup
-1. Open a console and type in the following to download the latest Node.js version:<br>
-`curl -sSL https://deb.nodesource.com/setup_18.x | sudo bash -`
+1. Open a console and type in the following to download the latest Node.js und npm version:<br>
+`sudo apt-get install node.js npm`
 
-2. To install Node.js, the following must be entered:<br>
-`sudo apt install -y nodejs`
-
-3. To check whether Node.js and npm have been installed correctly, enter the following commands in the console: <br>
+2. To check whether Node.js and npm have been installed correctly, enter the following: <br>
 `node –version` <br>
 `npm --version`
 
-4. Git must then be installed. To do this, the following command must be entered: <br>
-`sudo apt updatesudo ` <br>
-`apt install git`
+3. Afterwards, Git and Nginx must be installed with the following command: <br>
+`sudo apt install git nginx`
 
-5. Whether Git has been successfully installed can be checked with ... <br>
-`git --version`
-
-6. Finally, Nginx has to be installed with <br>
-`sudo apt install nginx`
-To check whether this was successful, enter 
+4.  You can check whether Git and Nginx have been successfully installed with ... <br>
+`git --version` <br>
 `nginx -v`
 
-***
-# Create a Reverse Proxy to host the Web Application
-* To access the React app via the Raspberry Pi's IP address, you will need to set up a reverse proxy using Nginx. This should already be installed as described in the Library Setup section. 
-
-1. Enable Nginx so that it automatically starts if the server restarts. <br>
-`sudo systemctl enable nginx`
-2. Open the file `default` under the following file path: <br>
-`sudo nano /etc/nginx/sites-available/default`
-3. In this file, change what is after `server_name_` and put the IP of your Raspberry Pi instead
-4. Save the file and exit.
-5. Restart thze webserver <br>
-`sudo service nginx restart`
-6. Test if everthing is working probatly with the command 
-`systemctl status nginx`
+5. Now you have all the tools you need to pull in a GitHub repository, install the dependencies and set up a reverse proxy.
 
 ***
 
@@ -71,8 +50,25 @@ If the name of the branch is not known, all branch names can be displayed with `
 
 # Installing the Dependies of the XRTL React App and the Server
 1. Navigate with `cd` to the working directory where the folder XRTL is located.
-2. Then navigate with `cd .\client` to the folder of the React app.
+2. Then navigate with `cd server` into the folder of the server.
 3. After that install or update the dependencies with `npm install`
 
 # Customisation of the Bash Script
+
+
+***
+# Create a Reverse Proxy to host the Web Application
+* To access the React app via the Raspberry Pi's IP address, you will need to set up a reverse proxy using Nginx. This should already be installed as described in the Library Setup section. 
+
+1. Enable Nginx so that it automatically starts if the server restarts. <br>
+`sudo systemctl enable nginx`
+2. Open the file `default` under the following file path: <br>
+`sudo nano /etc/nginx/sites-available/default`
+3. In this file, write behind `server_name_` the IP of your Raspberry Pi.
+4. Save the file (Ctrl+C) and exit (Ctrl+X).
+5. Restart the webserver <br>
+`sudo service nginx restart`
+6. Test if everthing is working probatly with the command 
+`systemctl status nginx`
+
 
