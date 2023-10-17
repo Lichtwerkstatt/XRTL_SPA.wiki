@@ -58,6 +58,8 @@ If the name of the branch is not known, all branch names can be displayed with `
 2. Then navigate with `cd server` into the folder of the server.
 3. After that install or update the dependencies with `npm install`
 
+***
+
 # Customisation of the Bash Script
 1. Navigate to the working directory where the folder XRTL is located.
 2. Open the file `start_server.sh` to customise it.
@@ -83,7 +85,7 @@ If the name of the branch is not known, all branch names can be displayed with `
 ***
 
 # Starting the Sever
-1. Open a console and enter: <br>
+* Open a console and enter: <br>
 `bash start_server.sh` <br>
 The file must be located in the home directory!
 
