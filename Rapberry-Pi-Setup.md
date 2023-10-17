@@ -1,7 +1,7 @@
 ## Requirements:
 * Computer for setting up the Raspberry Pi operating system
 * Computer with SD card reader or hub, which has one 
-*
+* A screen, keyboard and mouse OR a Raspberry Pi 7" LCD touchscreen and keyboard with mouse 
 
 # Installation of Operating System
 1. Install Raspberry Pi Imager ([https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/)) on computer with SD card reader or a computer with a hub that can read SD cards.
@@ -59,7 +59,11 @@ If the name of the branch is not known, all branch names can be displayed with `
 3. After that install or update the dependencies with `npm install`
 
 # Customisation of the Bash Script
-
+1. Navigate to the working directory where the folder XRTL is located.
+2. Open the file `start_server.sh` to customise it.
+3. Apdate in line 4 and 15 the corresponding file paths.
+4. Save the file and close the editor. 
+5. Move this file to the home directory of the Raspberry Pi so that when you change it, it does not cause a conflict when the repository is pulled and the server can be started more quickly.
 
 ***
 # Create a Reverse Proxy to host the Web Application
@@ -76,4 +80,10 @@ If the name of the branch is not known, all branch names can be displayed with `
 6. Test if everthing is working probatly with the command 
 `systemctl status nginx`
 
+***
+
+# Starting the Sever
+1. Open a console and enter: <br>
+`bash start_server.sh` <br>
+The file must be located in the home directory!
 
