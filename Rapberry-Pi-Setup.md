@@ -53,7 +53,7 @@ If the name of the branch is not known, all branch names can be displayed with `
 
 ***
 
-# Installing the Dependies of the XRTL React App and the Server
+# Installing the Dependencies of the Server
 1. Navigate with `cd` to the working directory where the folder XRTL is located.
 2. Then navigate with `cd server` into the folder of the server.
 3. After that install or update the dependencies with `npm install`
