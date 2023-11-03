@@ -1,4 +1,4 @@
-* If you want to add a new component to your experiment that should contain an already existing unit or units, then follow the description below.
+* If you want to add a new component window to your experiment that should contain an already existing unit or units, then follow the description below.
 
 * If you want to add a completely new component to your experiment, follow the description below this link.
 
@@ -9,7 +9,7 @@
 2. Copy the following code into the newly created file.
 
 ```
-import COMPONENTfrom '../UI/CtrlUnits/COMPONENTZ';
+import COMPONENT from '../UI/CtrlUnits/COMPONENT';
 import Window from '../UI/experimentUI/Window';
 
 const COPONENTCLASS = (props) => {
@@ -25,7 +25,6 @@ const COPONENTCLASS = (props) => {
     >
       <COMPONENT
         component={props.controlId}
-        led={props.LED}
         top='20'
         left='160'
       />
@@ -43,16 +42,13 @@ export default COPONENTCLASS;
 
 ```
 
-3. Change **COMPONENTCLASS** to the function name you want (don't forget to change the name of the export function in the last line as well).
+3. Change the name **COMPONENTCLASS** of the class as desired (don't forget to change the name of the export function in the last line as well).
 4. Import the control unit(s) from `/src/components/UI/CtrlUnits` as follows: 
 `import COMPONENT from '../UI/CtrlUnits/COMPONENT';`
 5. Then, in the return statement, change the component or add a new one. 
 ```
 <Component     //change the name into the imported component name
    component={props.controlId}
-   led={props.LED}
-   footer={footer}
-   newStatus={handleChangeFooter}
 />
 //add here further components 
 //components must come before </Window>
