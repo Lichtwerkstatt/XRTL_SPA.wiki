@@ -10,11 +10,11 @@
 1. Install the '[react-img-mapper](https://github.com/img-mapper/react-img-mapper)' library into the client directory via the console with `npm i react-img-mapper --save`. 
 2. Create a new subdirectory under `/src/components/experiment` that will contain all the files for the 2D VirtualLayer with hitboxes.
 3. In the newly created folder, create two more folders named **media** and **CSS**
-4. Insert the following into the media folder:
-     a. Image of the experiment from above (in jgp or png format)
+4. Insert the following into the media folder:<br>
+     a. Image of the experiment from above (in jgp or png format)<br>
      b. And if required a transparent image (see [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/media/Transparent.png))
 5. Create a new file in the **CSS** folder and insert the following code: 
-'''
+```
 .presenter {
     position: absolute;
     top: 50%;
@@ -31,14 +31,14 @@
     pointer-events: none;
     z-index: 9999;
 }
-'''
+```
 
 ***
 ## What to do in the Newly Created 2D VirtualLayer File
 * If in doubt, you can also find an example at this [address](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/2D_MI_Overlay.js).
 * The website of the react-img-mapper library can be found at this [link]((https://github.com/img-mapper/react-img-mapper))
 * Paste the following code into the file and modify it as appropriate:
-'''
+```
 import ESPCam from "../../UI/templates/ESPCam";
 import OfflineModel from "./media/ImageOfTheExperimentFromAbove"; [\\Change](file:///) here the name to the one of your file
 import Model from "./media/Transparent.png"; [\\Change](file:///) if necessary
@@ -135,7 +135,7 @@ const Overlay = (props) => {
     )
 }
 export default Overlay;
-'''
+```
 
 ***
 ## What to do in the VirtualLay.js File
@@ -143,7 +143,7 @@ export default Overlay;
 * If in doubt, you can also find an example at this [address](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/UI/experimentUI/VirtualLayer.js).
 * Import the newly created 2D-VirtualLayer file within the `VirtualLayer.js` file with 'import Model2d from "../../experiment/2D Model/2D_VirtualLayer";'.
 * Insert the following code within the else statement:
-'''
+```
 // To display the OverviewCam as a VirtualLayer
     return (
       <Model2d
@@ -152,4 +152,4 @@ export default Overlay;
         socket={socketCtx.socket}
       />
     );
-'''
+```
