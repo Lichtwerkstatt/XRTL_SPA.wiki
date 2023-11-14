@@ -6,7 +6,8 @@
 ***
 
 ## Creation of Necessary Folders & Installation of Required Library
-1. Install the '[react-img-mapper](https://github.com/img-mapper/react-img-mapper)' library into the client directory via the console with `npm i react-img-mapper --save`. 
+1. Install the [react-img-mapper](https://github.com/img-mapper/react-img-mapper) library into the client directory via the console with <br>
+`npm install react-img-mapper --save`. 
 2. Create a new subdirectory under `/src/components/experiment` that will contain all the files for the 2D VirtualLayer with hitboxes.
 3. In the newly created folder, create two more folders named `media` and `CSS`.
 4. Insert the following into the `media` folder:<br>
