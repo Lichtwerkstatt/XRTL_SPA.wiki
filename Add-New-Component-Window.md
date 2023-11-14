@@ -11,6 +11,7 @@
 ```
 import COMPONENT from '../UI/CtrlUnits/COMPONENT';
 import Window from '../UI/experimentUI/Window';
+import BACKGROUND from './media/ComponentOutline.png';
 
 const COPONENTCLASS = (props) => {
   return (
@@ -22,11 +23,10 @@ const COPONENTCLASS = (props) => {
       left={props.left}
       height='240px'
       width='250px'
+      {/* background={BS_Background} */}
     >
       <COMPONENT
         component={props.controlId}
-        top='20'
-        left='160'
       />
 //Insert here more components if necessary
    {/*<COMPONENT_2
@@ -47,17 +47,18 @@ export default COPONENTCLASS;
 `import COMPONENT from '../UI/CtrlUnits/COMPONENT';`
 5. Then, in the return statement, change the component or add a new one. 
 ```
-<Component     //change the name into the imported component name
+<Component     //change the name into the imported component name 
    component={props.controlId}
+   {/* add all the necessary parameters that need to be transferred to the control component */}
 />
-//add here further components 
-//components must come before </Window>
+// add here further components 
+// components must come before </Window>
 ```
 
 6. Then go into the experiment file in the directory `/src/components/experiment/EXPERIMENT`.
 7. Import the new component into the file as follows:
 `import COMPONENT from "../../assembly/COMPONENT";`
-8. Insert the following codeblock before `<\div>` and exchange the three dots with your settings 
+8. Insert the following code block before the `<\div>` at the end of the file and replace the three dots with your parameters/values
 ``` 
 {props.selected.has('...') && (
 <COMPONENT
