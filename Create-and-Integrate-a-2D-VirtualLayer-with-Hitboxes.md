@@ -1,8 +1,8 @@
 * This article describes the creation and integration of a 2D VirtualLayer that uses an image or image stream as the background of the Recat app.
-* Hitboxes are placed on the background and clicking on them opens the component window. 
+* Hitboxes are placed on the background and clicking on them opens the corresponding component window. 
 * This requires the react-img-mapper library, which needs an image as a source on which the hitboxes are placed.
 * If there is no server connection, the hitboxes are projected onto the imported image of the experiment.
-* If there is a server connection, an image with a transparent background (can be downloaded [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/media/Transparent.png) and inserted into the project) is used as the source for react-img-mapper, as the image stream of the ESP32 cam cannot be used as a source.
+* If there is a server connection, an image with a transparent background (can be downloaded [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/media/Transparent.png)) is used as the source for react-img-mapper, as the image stream of the ESP32 cam cannot be used as a source.
 * Instead, the ESP32 cam stream is placed behind the transparent image with the hitboxes and can be viewed in full.
 ***
 
