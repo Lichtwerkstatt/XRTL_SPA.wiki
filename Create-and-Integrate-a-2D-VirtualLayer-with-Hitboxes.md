@@ -40,11 +40,11 @@
 * Paste the following code into the file and modify it as appropriate (line 2, 3, 6 and 30):
 ```
 import ESPCam from "../../UI/templates/ESPCam";
-import OfflineModel from "./media/ImageOfTheExperimentFromAbove"; \\Change filename
-import Model from "./media/Transparent.png"; \\Change filename if necessary
+import OfflineModel from "./media/ImageOfTheExperimentFromAbove"; // Change filename
+import Model from "./media/Transparent.png"; // Change filename if necessary
 import ImageMapper from "react-img-mapper";
 import React, { useState } from "react";
-import "./CSS/2D_Overlay.css"; \\Change filename if necessary
+import "./CSS/2D_Overlay.css"; // Change filename if necessary
 /**
  * OverviewCam Stream as a 2D-VirtualLayer
  * 
