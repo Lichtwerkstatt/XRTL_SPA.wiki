@@ -37,7 +37,7 @@
 ## What to do in the Newly Created 2D VirtualLayer File
 * If in doubt, you can find an example [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/2D_MI_Overlay.js).
 * The website of the react-img-mapper library can be found at this [link](https://github.com/img-mapper/react-img-mapper)
-* Paste the following code into the file and modify it as appropriate:
+* Paste the following code into the file and modify it as appropriate (line 2, 3, 6 and 30):
 ```
 import ESPCam from "../../UI/templates/ESPCam";
 import OfflineModel from "./media/ImageOfTheExperimentFromAbove"; \\Change filename
