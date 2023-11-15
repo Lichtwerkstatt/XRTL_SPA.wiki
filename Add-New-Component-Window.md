@@ -67,7 +67,6 @@ export default COPONENTCLASS; // Change the name of the class here as well
 * The controlIds assigned to the component in the experiment file must match those in the 3D model.
 * The 3D model file should usually be located under the following path `client/src/components/experiment/YourExperiment`, whereby `YourExperiment` must be adapted accordingly.
 * The 3D model is usually created with Blender, integrated and made interactive, how exactly this is done is explained in this [article](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Integration-Virtual-3D-Setup).
-
 * The example below shows a section of the mesh file. You can see code framed by `<group>`. To adjust the controlId, the 5 and 22 lines in the example need to be adjusted. This means that you must first find the correct `<group>` within your mesh file and then simply adjust the `controlId` in `props.toggleSelect("CONTROLID");`.
 
 ``` 
@@ -108,7 +107,6 @@ export default COPONENTCLASS; // Change the name of the class here as well
 * The controlIds assigned to the component in the experiment file must match those in the 2D model.
 * The 2D model file should usually be located under the following path `client/src/components/experiment/2DYourExperiment`, whereby `2DYourExperiment` must be adapted accordingly.
 * The 2D model is usually created by using an image or image stream as a background, on which hit boxes are placed. This is explained in more detail [here](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Create-and-Integrate-a-2D-VirtualLayer-with-Hitboxes).
-
 * To link the component window to the 2D model, simply change the `controlId` within the `MAP` dictionary as shown below.
 
 ``` 
