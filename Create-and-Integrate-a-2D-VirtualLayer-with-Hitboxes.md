@@ -4,8 +4,8 @@
 * If there is no server connection, the hitboxes are projected onto the imported image of the experiment.
 * If there is a server connection, an image with a transparent background (can be downloaded [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/media/Transparent.png)) is used as the source for react-img-mapper, as the image stream of the ESP32 cam cannot be used as a source. Instead, the ESP32 cam stream is placed behind the transparent image with the hitboxes and can be viewed in full.
 ***
-## 
-
+## Folder Structure after Integration of the 2D VirtualLayer with Hitboxes
+```
 src
 ├─ components
 │  ├─ experiment 
@@ -18,8 +18,8 @@ src
 |  |  |   └─ 2DModelWithHitboxes.js
 |  |  ├─ ExperimentName <- Experiment component initialisation + mesh file (3D visualisation of the expeirment)
 │  │  └─ ComponentDescription <- Description texts of the optical components & experiment-specific texts
+```
 ***
-
 
 ## Creation of Necessary Folders & Installation of Required Library
 1. Install the [react-img-mapper](https://github.com/img-mapper/react-img-mapper) library into the client directory via the console with <br>
