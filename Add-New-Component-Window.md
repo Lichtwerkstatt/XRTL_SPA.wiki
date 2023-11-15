@@ -46,9 +46,9 @@ export default COPONENTCLASS; // Change the name of the class here as well
 ***
 ### To link the Newly Created Component Window in the Experiment File
 1. Open the experiment file located under the path `/src/components/experiment/EXPERIMENT`.
-7. Import the new component at the top of the file as shown below and change the component name accordingly:
+2. Import the new component at the top of the file as shown below and change the component name accordingly:
 `import COMPONENT from "../../assembly/COMPONENT";`
-8. Insert the following code block before the `<\div>` at the end of the file and replace the three dots with your parameters/values. It is important that the controlId assigned here matches those within the 3D and 2D model
+3. Insert the following code block before the `<\div>` at the end of the file and replace the three dots with your parameters/values. It is important that the controlId assigned here matches those within the 3D and 2D model.
 ``` 
 {props.selected.has('CONTROLID') && (
 <COMPONENT
@@ -60,6 +60,54 @@ export default COPONENTCLASS; // Change the name of the class here as well
 />
 )}
 ```
-9. Last but not least, you need to go into the mesh file that is in the same folder as the experiment.
-* If you only want to change the window of a component, the string behind the `props.toggleSelect()` commands must be updated within `<group>` of a component.
-* If you want to add a brand new component then follow the instructions here.
+### Adaptation of the controlId within the 3D Mesh file
+* The controlIds assigned to the component in the experiment file must match those in the 3D model.
+* The 3D model file should usually be located under the following path `client/src/components/experiment/YourExperiment`, whereby `YourExperiment` must be adapted accordingly.
+* The 3D model is usually created with Blender, integrated and made interactive, how exactly this is done is explained in this article.
+<br>
+* The example below shows a section of the mesh file. You can see code framed by <group>. To adjust the controlId, the 5 and 22 lines in the example need to be adjusted. This means that you must first find the correct <group> within your mesh file and then simply adjust the controlId in `props.toggleSelect("CONTROLID");`.
+``` 
+<group
+          name="Mirror1"  //Name of group
+          onPointerDown={(e) => { // important for the user interaction by clicking on the model of the component
+            e.stopPropagation();
+            props.toggleSelect("CONTROLID");  // Change here the controlId
+          }}
+        >
+          {props.showTags && ( // For the display of the labels and description
+            <DescriptiveTag
+              position={[-0.53, 0.9, 0.94]} //Position (x,y,z)
+              title="Some title" 
+              description="A short component description "
+            />
+          )}
+          <mesh // Styling settings
+            name="SideMirrorMesh"
+            castShadow
+            receiveShadow
+            geometry={nodes.SideMirrorMesh.geometry}
+            material={materials.BlackParts}
+          >
+            {props.selected.has("CONTROLID") ? ( // If component window is open, then the color of it changes
+              <meshStandardMaterial color="#00ff00" transparent opacity={0.7} />
+            ) : (
+              <meshStandardMaterial color="#222222" opacity={1.0} />
+            )}
+          </mesh>
+          <mesh // Styling settings
+            name="SideMirrorMesh_1"
+            castShadow
+            receiveShadow
+            geometry={nodes.SideMirrorMesh_1.geometry}
+            material={materials.ShinyParts}
+          />
+          <mesh // Styling settings
+            name="SideMirrorMesh_2"
+            castShadow
+            receiveShadow
+            geometry={nodes.SideMirrorMesh_2.geometry}
+            material={materials.Mirror}
+          />
+        </group>
+
+```
