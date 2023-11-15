@@ -60,12 +60,15 @@ export default COPONENTCLASS; // Change the name of the class here as well
 />
 )}
 ```
-### Adaptation of the controlId within the 3D Mesh file
+
+***
+
+### Adaptation of the controlId within the 3D Model
 * The controlIds assigned to the component in the experiment file must match those in the 3D model.
 * The 3D model file should usually be located under the following path `client/src/components/experiment/YourExperiment`, whereby `YourExperiment` must be adapted accordingly.
 * The 3D model is usually created with Blender, integrated and made interactive, how exactly this is done is explained in this article.
 <br>
-* The example below shows a section of the mesh file. You can see code framed by <group>. To adjust the controlId, the 5 and 22 lines in the example need to be adjusted. This means that you must first find the correct <group> within your mesh file and then simply adjust the controlId in `props.toggleSelect("CONTROLID");`.
+* The example below shows a section of the mesh file. You can see code framed by `<group>`. To adjust the controlId, the 5 and 22 lines in the example need to be adjusted. This means that you must first find the correct `<group>` within your mesh file and then simply adjust the `controlId` in `props.toggleSelect("CONTROLID");`.
 
 ``` 
 <group
@@ -95,20 +98,26 @@ export default COPONENTCLASS; // Change the name of the class here as well
       <meshStandardMaterial color="#222222" opacity={1.0} />
     )}
   </mesh>
-  <mesh // Styling settings
-    name="SideMirrorMesh_1"
-    castShadow
-    receiveShadow
-    geometry={nodes.SideMirrorMesh_1.geometry}
-    material={materials.ShinyParts}
-  />
-  <mesh // Styling settings
-    name="SideMirrorMesh_2"
-    castShadow
-    receiveShadow
-    geometry={nodes.SideMirrorMesh_2.geometry}
-    material={materials.Mirror}
-  />
+ ...
 </group>
 
+```
+
+***
+### Adaptation of the controlId within the 2D Model
+* The controlIds assigned to the component in the experiment file must match those in the 2D model.
+* The 2D model file should usually be located under the following path `client/src/components/experiment/2DYourExperiment`, whereby `2DYourExperiment` must be adapted accordingly.
+* The 2D model is usually created by using an image or image stream as a background, on which hit boxes are placed. This is explained in more detail [here](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Create-and-Integrate-a-2D-VirtualLayer-with-Hitboxes).
+<br>
+* To link the component window to the 2D model, simply change the `controlId` within the `MAP` dictionary as shown below.
+``` 
+// Definition of all hitboxes by specifying the controlId, the shape, the coordinates (x_start, y_start, x_end, y_end) and the text to be displayed // when hovering over the box.
+let MAP = {
+  name: "imagemap",
+  areas: [
+    // Define here all hitboxes in form of the example giving below
+    // The controlIds have to match be the one used within the experiment file
+    { controlId: "CONTROLID", shape: "rect", coords: [380, 0, 1100, 100], desc: 'DECRIPTION' },
+  ]
+};
 ```
