@@ -5,6 +5,7 @@
 * If there is a server connection, an image with a transparent background (can be downloaded [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/media/Transparent.png)) is used as the source for react-img-mapper, as the image stream of the ESP32 cam cannot be used as a source. Instead, the ESP32 cam stream is placed behind the transparent image with the hitboxes and can be viewed in full.
 ***
 ## Folder Structure after Integration of the 2D VirtualLayer with Hitboxes
+* The complete structure of the folders can be seen [here](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Project-Structure).
 ```
 src
 ├─ components
@@ -16,8 +17,8 @@ src
 |  |  |   |   ├─ ImageOfTheExperimentFromAbove.png
 |  |  |   |   └─ Transparent.png
 |  |  |   └─ 2DModelWithHitboxes.js
-|  |  ├─ ExperimentName <- Experiment component initialisation + mesh file (3D visualisation of the expeirment)
-│  │  └─ ComponentDescription <- Description texts of the optical components & experiment-specific texts
+|  |  ├─ ExperimentName 
+│  │  └─ ComponentDescription 
 ```
 ***
 
