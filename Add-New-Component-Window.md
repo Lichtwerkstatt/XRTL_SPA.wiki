@@ -69,46 +69,46 @@ export default COPONENTCLASS; // Change the name of the class here as well
 
 ``` 
 <group
-          name="Mirror1"  //Name of group
-          onPointerDown={(e) => { // important for the user interaction by clicking on the model of the component
-            e.stopPropagation();
-            props.toggleSelect("CONTROLID");  // Change here the controlId
-          }}
-        >
-          {props.showTags && ( // For the display of the labels and description
-            <DescriptiveTag
-              position={[-0.53, 0.9, 0.94]} //Position (x,y,z)
-              title="Some title" 
-              description="A short component description "
-            />
-          )}
-          <mesh // Styling settings
-            name="SideMirrorMesh"
-            castShadow
-            receiveShadow
-            geometry={nodes.SideMirrorMesh.geometry}
-            material={materials.BlackParts}
-          >
-            {props.selected.has("CONTROLID") ? ( // If component window is open, then the color of it changes
-              <meshStandardMaterial color="#00ff00" transparent opacity={0.7} />
-            ) : (
-              <meshStandardMaterial color="#222222" opacity={1.0} />
-            )}
-          </mesh>
-          <mesh // Styling settings
-            name="SideMirrorMesh_1"
-            castShadow
-            receiveShadow
-            geometry={nodes.SideMirrorMesh_1.geometry}
-            material={materials.ShinyParts}
-          />
-          <mesh // Styling settings
-            name="SideMirrorMesh_2"
-            castShadow
-            receiveShadow
-            geometry={nodes.SideMirrorMesh_2.geometry}
-            material={materials.Mirror}
-          />
-        </group>
+  name="Mirror1"  //Name of group
+  onPointerDown={(e) => { // important for the user interaction by clicking on the model of the component
+    e.stopPropagation();
+    props.toggleSelect("CONTROLID");  // Change here the controlId
+  }}
+>
+  {props.showTags && ( // For the display of the labels and description
+    <DescriptiveTag
+      position={[-0.53, 0.9, 0.94]} //Position (x,y,z)
+      title="Some title"
+      description="A short component description "
+    />
+  )}
+  <mesh // Styling settings
+    name="SideMirrorMesh"
+    castShadow
+    receiveShadow
+    geometry={nodes.SideMirrorMesh.geometry}
+    material={materials.BlackParts}
+  >
+    {props.selected.has("CONTROLID") ? ( // If component window is open, then the color of the component changes
+      <meshStandardMaterial color="#00ff00" transparent opacity={0.7} />
+    ) : (
+      <meshStandardMaterial color="#222222" opacity={1.0} />
+    )}
+  </mesh>
+  <mesh // Styling settings
+    name="SideMirrorMesh_1"
+    castShadow
+    receiveShadow
+    geometry={nodes.SideMirrorMesh_1.geometry}
+    material={materials.ShinyParts}
+  />
+  <mesh // Styling settings
+    name="SideMirrorMesh_2"
+    castShadow
+    receiveShadow
+    geometry={nodes.SideMirrorMesh_2.geometry}
+    material={materials.Mirror}
+  />
+</group>
 
 ```
