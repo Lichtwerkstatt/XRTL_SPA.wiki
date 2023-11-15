@@ -2,7 +2,7 @@
 * The basis for the successful creation and linking of a component window is that the control element(s) it contains have already been created in the CtrlUnits folder, if not, follow the instructions in the following article.
 
 ***
-###  Creating a new component window file 
+###  Creating a New Component Window File 
 1. Create a new file in `/src/components/assembly` and give it a name with the extension `.js`.
 2. Copy the following code into the newly created file and adjust the respective imports in lines 1, 3. The name of the class must be adjusted in lines 5 and 30.
 
@@ -44,7 +44,7 @@ export default COPONENTCLASS; // Change the name of the class here as well
 * If the window is to contain other controls, these are inserted in line 21 as shown.
 
 ***
-### To link the newly created component window 
+### To link the Newly Created Component Window in the Experiment File
 1. Open the experiment file located under the path `/src/components/experiment/EXPERIMENT`.
 7. Import the new component at the top of the file as shown below and change the component name accordingly:
 `import COMPONENT from "../../assembly/COMPONENT";`
