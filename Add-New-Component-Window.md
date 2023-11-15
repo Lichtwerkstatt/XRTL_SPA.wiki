@@ -66,6 +66,7 @@ export default COPONENTCLASS; // Change the name of the class here as well
 * The 3D model is usually created with Blender, integrated and made interactive, how exactly this is done is explained in this article.
 <br>
 * The example below shows a section of the mesh file. You can see code framed by <group>. To adjust the controlId, the 5 and 22 lines in the example need to be adjusted. This means that you must first find the correct <group> within your mesh file and then simply adjust the controlId in `props.toggleSelect("CONTROLID");`.
+
 ``` 
 <group
           name="Mirror1"  //Name of group
