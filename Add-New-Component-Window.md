@@ -1,19 +1,17 @@
-* If you want to add a new component window to your experiment that should contain an already existing unit or units, then follow the description below.
-
-* If you want to add a completely new component to your experiment, follow the description below this link.
-
+* This article describes how to create a new component window and link it to the corresponding 3D component and hitbox of the 2D model.
+* The basis for the successful creation and linking of a component window is that the control element(s) it contains have already been created in the CtrlUnits folder, if not, follow the instructions in the following article.
 
 ***
-## Instruction
-1. Create a new file in `/src/components/assembly` and give it a name with the extension .js.
-2. Copy the following code into the newly created file.
+###  Creating a new component window file 
+1. Create a new file in `/src/components/assembly` and give it a name with the extension `.js`.
+2. Copy the following code into the newly created file and adjust the respective imports in lines 1, 3. The name of the class must be adjusted in lines 5 and 30.
 
 ```
-import COMPONENT from '../UI/CtrlUnits/COMPONENT';
+import COMPONENT from '../UI/CtrlUnits/COMPONENT'; // Change the name of the component
 import Window from '../UI/experimentUI/Window';
-import BACKGROUND from './media/ComponentOutline.png';
+import BACKGROUND from './media/ComponentOutline.png'; // Only required if the window should have a background image.
 
-const COPONENTCLASS = (props) => {
+const COPONENTCLASS = (props) => { //Change the name of the class
   return (
     <Window
       id={props.id} //OR {props.controlId} -> use props.id if your component has more than one controlId, else props.id
@@ -23,9 +21,9 @@ const COPONENTCLASS = (props) => {
       left={props.left}
       height='240px'
       width='250px'
-      {/* background={BS_Background} */}
+      {/* background={BS_Background} */} // Adjust if necessary
     >
-      <COMPONENT
+      <COMPONENT // Change the name to match that of the imported class
         component={props.controlId}
       />
 //Insert here more components if necessary
@@ -38,36 +36,27 @@ const COPONENTCLASS = (props) => {
     </Window>
   );
 };
-export default COPONENTCLASS;
+export default COPONENTCLASS; // Change the name of the class here as well
 
 ```
+* If the image is to have a background image in the form of an outline of the component, line 15 must be commented out and replaced with the imported image.
+* In line 17, the imported control must be specified and if necessary other parameters must be passed (e.g. top, left, etc.).
+* If the window is to contain other controls, these are inserted in line 21 as shown.
 
-3. Change the name **COMPONENTCLASS** of the class as desired (don't forget to change the name of the export function in the last line as well).
-4. Import the control unit(s) from `/src/components/UI/CtrlUnits` as follows: 
-`import COMPONENT from '../UI/CtrlUnits/COMPONENT';`
-5. Then, in the return statement, change the component or add a new one. 
-```
-<Component     //change the name into the imported component name 
-   component={props.controlId}
-   {/* add all the necessary parameters that need to be transferred to the control component */}
-/>
-// add here further components 
-// components must come before </Window>
-```
-
-6. Then go into the experiment file in the directory `/src/components/experiment/EXPERIMENT`.
-7. Import the new component into the file as follows:
+***
+### To link the newly created component window 
+1. Open the experiment file located under the path `/src/components/experiment/EXPERIMENT`.
+7. Import the new component at the top of the file as shown below and change the component name accordingly:
 `import COMPONENT from "../../assembly/COMPONENT";`
-8. Insert the following code block before the `<\div>` at the end of the file and replace the three dots with your parameters/values
+8. Insert the following code block before the `<\div>` at the end of the file and replace the three dots with your parameters/values. It is important that the controlId assigned here matches those within the 3D and 2D model
 ``` 
-{props.selected.has('...') && (
+{props.selected.has('CONTROLID') && (
 <COMPONENT
-    title="..."
-    controlId={'...'}
-    LED={'..'}
+    title="..." // Text with to be displayed in the window header
+    controlId={'CONTROLID'}
     footer={footer}
-    top={...}
-    left={...}
+    top={...} // For the positioning of the window 
+    left={...} //For the positioning of the window 
 />
 )}
 ```
