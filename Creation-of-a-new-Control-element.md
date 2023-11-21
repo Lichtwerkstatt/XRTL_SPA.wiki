@@ -94,4 +94,11 @@ export default NEWCOMPONENT
 
 ## Customisation of the Control Element 
 * In the following, all the lines where changes have to be made in the code are listed once again, as well as a short explanation of them.
-> * 
+> * In lines 9, 18, 71 and 76, the name of the class must be reassigned (instead of NEWCOMPONENT)
+> * Line 6: all templates required for the design of the control element class must be imported from the Templates folder
+
+**JS Docs related**
+* Line 11: Provide a brief description of the components, with reference to the most important parameters transmitted. 
+* Line 14: Definition of all transmitted parameters and the specification of the data type, as well as a brief description of what the variables are needed for
+* Line 16: What does the React component return?
+
