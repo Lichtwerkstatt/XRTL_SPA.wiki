@@ -5,9 +5,9 @@
 
 ## Structure of a Control Element
 * The following code must be inserted into the newly created file with the extension .js in the CtrlUnits folder
-* More about [useState](https://react.dev/reference/react/useState)
-* More about [useEffect](https://react.dev/reference/react/useEffect)
-* More about [prop-types]( https://github.com/facebook/prop-types) 
+* More information about [useState](https://react.dev/reference/react/useState)
+* More information about [useEffect](https://react.dev/reference/react/useEffect)
+* More information about [prop-types]( https://github.com/facebook/prop-types) 
 
 ```
 import { useSocketContext } from "../../../services/SocketContext";
@@ -88,3 +88,10 @@ NEWCOMPONENT.propTypes = {
 export default NEWCOMPONENT
 
 ```
+
+***
+
+
+## Customisation of the Control Element 
+* In the following, all the lines where changes have to be made in the code are listed once again, as well as a short explanation of them.
+> * 
