@@ -82,7 +82,7 @@ const NEWCOMPONENT = (props) => {
 // In the event of an error message, these appear within the browser console.
 NEWCOMPONENT.propTypes = {
   component: propTypes.string.isRequired,
-  // Definition of all props variables and assignment of the associated data type that the variable should have when it is transferred to this Recat component
+  // Definition of all props variables and assignment of the associated data type that the variable should have when it is transferred to this React component
 }
 
 export default NEWCOMPONENT
@@ -107,4 +107,7 @@ export default NEWCOMPONENT
 **Function related**
 * Line 19: all variables relating to the status of the component must be initialised 
 * Line 30: the status variables must be reassigned within the status function with the status update contained by the server
+
+**PropTypes related**
+* Line 73: Assign each props variable, the associated data type and whether it is mandatrory
 
