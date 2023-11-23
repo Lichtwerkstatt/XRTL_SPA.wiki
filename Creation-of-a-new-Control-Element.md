@@ -10,7 +10,7 @@
 * More information about [prop-types]( https://github.com/facebook/prop-types) 
 * Mor information about [JSDoc](https://jsdoc.app/about-getting-started)
 
-```
+```javascript
 import { useSocketContext } from "../../../services/SocketContext";
 import { ThemeProvider } from '@mui/material/styles';
 import { useState, useEffect } from "react";
