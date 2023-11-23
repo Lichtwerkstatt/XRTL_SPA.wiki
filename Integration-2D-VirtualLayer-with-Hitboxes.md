@@ -6,7 +6,7 @@
 ***
 ## Folder Structure after Integration of the 2D VirtualLayer with Hitboxes
 * The complete structure of the folders can be seen [here](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Project-Structure).
-```css
+```
 src
 ├─ components
 │  ├─ experiment 
@@ -31,7 +31,7 @@ src
      a. Image of the experiment from above (in jgp or png format)<br>
      b. And if required a transparent image (see [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/media/Transparent.png))
 5. Create a new file in the `CSS` folder and insert the following code: 
-```
+```css
 .presenter {
     position: absolute;
     top: 50%;
