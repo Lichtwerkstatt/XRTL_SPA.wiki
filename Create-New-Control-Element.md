@@ -1,1 +1,0 @@
-* The aim of this article is to cover the creation of a new control element
