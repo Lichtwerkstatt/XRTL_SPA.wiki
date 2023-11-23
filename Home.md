@@ -16,6 +16,7 @@ Welcome to the XRTL Single Application Page DevWiki
 ## XRTL in Application
 * [[Rapberry Pi Setup]]
 * [[Add New Experiment]]
-* [[Add New Component]]
-* [[Create New Component]]
+* [[Add New Component Window]]
+* [[Creation of a new Control Element]]
 * [[Integration Virtual 3D Setup]]
+* [[Integration 2D VirtualLayer with Hitboxes]]
