@@ -1,13 +1,14 @@
-* Within the XRTL project, a control element corresponds to the content of a component window that is imported into the corresponding window in the assembly folder 
-* A control element can consist of several elements in the form of templates from the Template folder. 
-* Within the CtrlUnits classes, the positioning, styling and fusion of the templates, if several are required for the control of the component, is defined.
+* Within the XRTL project, a control element corresponds to the content of a component window that is imported into the corresponding window from the `assembly` folder 
+* A control element can consist of several elements in the form of templates from the `Template` folder. 
+* Within the `CtrlUnits` classes, the positioning, styling and fusion of the templates, if several are required for the control elements of the component, is defined.
 * If anything is unclear, here is also a link to an [example](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/UI/CtrlUnits/LaserCtrl.js).
 
 ## Structure of a Control Element
-* The following code must be inserted into the newly created file with the extension .js in the CtrlUnits folder
+* The following code must be inserted into a newly created file with the extension `.js` in the `CtrlUnits` folder
 * More information about [useState](https://react.dev/reference/react/useState)
 * More information about [useEffect](https://react.dev/reference/react/useEffect)
 * More information about [prop-types]( https://github.com/facebook/prop-types) 
+* Mor information about [JSDoc](https://jsdoc.app/about-getting-started)
 
 ```
 import { useSocketContext } from "../../../services/SocketContext";
@@ -93,21 +94,21 @@ export default NEWCOMPONENT
 
 
 ## Customisation of the Control Element 
-* In the following, all the lines where changes have to be made in the code are listed once again, as well as a short explanation of them.
+* Below is a list of all the lines where changes need to be made in the code, along with a short explanation.
 
 **General Changes to made**
-* In lines 9, 18, 71 and 76, the name of the class must be reassigned (instead of NEWCOMPONENT)
-* Line 6: all templates required for the design of the control element class must be imported from the Templates folder
+* Line 6: All templates required for the design of the control element class must be imported from the `Templates` folder
+* Line 9, 18, 71 and 76: The name of the class must be reassigned (instead of NEWCOMPONENT)
 
 **JS Docs related**
 * Line 11: Provide a brief description of the components, with reference to the most important parameters transmitted. 
 * Line 14: Definition of all transmitted parameters and the specification of the data type, as well as a brief description of what the variables are needed for
-* Line 16: What does the React component return?
+* Line 16: Enter, what does the React component return
 
 **Function related**
-* Line 19: all variables relating to the status of the component must be initialised 
-* Line 30: the status variables must be reassigned within the status function with the status update contained by the server
+* Line 19: All variables relating to the status of the component must be initialised 
+* Line 30: The status variables must be reassigned within the `status` function with the status update recieved from the server
 
 **PropTypes related**
-* Line 73: Assign each props variable, the associated data type and whether it is mandatrory
+* Line 73: Assign each props variable, the associated data type and whether it is mandatrory. For more information about PropTypes click [here]( https://github.com/facebook/prop-types) .
 
