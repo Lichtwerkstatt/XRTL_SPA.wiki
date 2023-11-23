@@ -6,7 +6,7 @@
 1. Create a new file in `/src/components/assembly` and give it a name with the extension `.js`.
 2. Copy the following code into the newly created file and adjust the respective imports in lines 1, 3. The name of the class must be adjusted in lines 5 and 30.
 
-```
+```javascript
 import COMPONENT from '../UI/CtrlUnits/COMPONENT'; // Change the name of the component
 import Window from '../UI/experimentUI/Window';
 import BACKGROUND from './media/ComponentOutline.png'; // Only required if the window should have a background image.
@@ -49,7 +49,7 @@ export default COPONENTCLASS; // Change the name of the class here as well
 2. Import the new component at the top of the file as shown below and change the component name accordingly:
 `import COMPONENT from "../../assembly/COMPONENT";`
 3. Insert the following code block before the `<\div>` at the end of the file and replace the three dots with your parameters/values. It is important that the controlId assigned here matches those within the 3D and 2D model.
-``` 
+``` javascript
 {props.selected.has('CONTROLID') && (
 <COMPONENT
     title="..." // Text with to be displayed in the window header
@@ -69,7 +69,7 @@ export default COPONENTCLASS; // Change the name of the class here as well
 * The 3D model is usually created with Blender, integrated and made interactive, how exactly this is done is explained in this [article](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Integration-Virtual-3D-Setup).
 * The example below shows a section of the mesh file. You can see code framed by `<group>`. To adjust the controlId, the 5 and 22 lines in the example need to be adjusted. This means that you must first find the correct `<group>` within your mesh file and then simply adjust the `controlId` in `props.toggleSelect("CONTROLID");`.
 
-``` 
+```javascript
 <group
   name="Mirror1"  //Name of group
   onPointerDown={(e) => { // important for the user interaction by clicking on the model of the component
@@ -109,7 +109,7 @@ export default COPONENTCLASS; // Change the name of the class here as well
 * The 2D model is usually created by using an image or image stream as a background, on which hit boxes are placed. This is explained in more detail [here](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Create-and-Integrate-a-2D-VirtualLayer-with-Hitboxes).
 * To link the component window to the 2D model, simply change the `controlId` within the `MAP` dictionary as shown below.
 
-``` 
+```javascript
 // Definition of all hitboxes by specifying the controlId, the shape, the coordinates (x_start, y_start, x_end, y_end) and the text to be displayed when hovering over the box.
 let MAP = {
   name: "imagemap",
