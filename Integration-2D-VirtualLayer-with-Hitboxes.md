@@ -6,7 +6,7 @@
 ***
 ## Folder Structure after Integration of the 2D VirtualLayer with Hitboxes
 * The complete structure of the folders can be seen [here](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Project-Structure).
-```
+```css
 src
 ├─ components
 │  ├─ experiment 
@@ -55,7 +55,7 @@ src
 * If in doubt, you can find an example [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/2D_MI_Overlay.js).
 * The website of the react-img-mapper library can be found at this [link](https://github.com/img-mapper/react-img-mapper)
 * Paste the following code into the file and modify it as appropriate (line 2, 3, 6 and 30):
-```
+```javascript
 import ESPCam from "../../UI/templates/ESPCam";
 import OfflineModel from "./media/ImageOfTheExperimentFromAbove"; // Change filename
 import Model from "./media/Transparent.png"; // Change filename if necessary
@@ -160,7 +160,7 @@ export default Overlay;
 * If in doubt, you can find an example [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/UI/experimentUI/VirtualLayer.js).
 * Import the newly created 2D-VirtualLayer file within the `VirtualLayer.js` file with 'import Model2d from "../../experiment/2D Model/2D_VirtualLayer";'.
 * Insert the following code within the else statement:
-```
+```javascript
 // To display the OverviewCam as a VirtualLayer
     return (
       <Model2d
