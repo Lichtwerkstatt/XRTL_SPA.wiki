@@ -23,5 +23,9 @@
 ## Material UI 
 * [Getting started](https://mui.com/material-ui/getting-started/)
 
+## JSDoc
+* [Getting started](https://jsdoc.app/about-getting-started)
+* [Block & inline tags](https://jsdoc.app/about-block-inline-tags)
+
 ## Git (GitHub)
 * [GitHub for Poets (YouTube)](https://www.youtube.com/watch?v=BCQHnlnPusY&t=16s&ab_channel=TheCodingTrain) the one and only tutorial playlist you need 🌈 
