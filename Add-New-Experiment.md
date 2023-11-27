@@ -29,5 +29,4 @@ export default YourExperiment;
 ```
 
 * Add the blender file into the folder `components/experiment/` 
-* Import react components for assemblies from `components/assembly`
 * Link React component in `components/UI/experimentalUILayer`
