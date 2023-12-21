@@ -84,6 +84,7 @@ If the name of the branch is not known, all branch names can be displayed with `
 
 ***
 # .env File Customisation
+* More information about [Nodemailer](https://nodemailer.com/about/)
 1. A sample file for the `.env` file can be found under `server/.env.template`.
 2. Copy the content of this file into a newly created file that only has the .env extension. (If the file is not visible, simply enable it in the menu bar under Display --> Show Hidden Info)
 3. Adapt the following lines:
