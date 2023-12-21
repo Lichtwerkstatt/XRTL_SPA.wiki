@@ -84,12 +84,12 @@ If the name of the branch is not known, all branch names can be displayed with `
 
 ***
 # .env File Customisation
-1. A sample file for the .env file can be found under server/.env.template.
+1. A sample file for the `.env` file can be found under `server/.env.template`.
 2. Copy the content of this file into a newly created file that only has the .env extension. (If the file is not visible, simply enable it in the menu bar under Display --> Show Hidden Info)
 3. Adapt the following lines:
-* Line 4: Instead of "#Component", insert the corresponding authentication key that is stored on the Raspberrys.
-* Lines 9-11: Set the PASSWORD, the EMAILUSER and the HOST from your email address.
-* Lines 14-15: Then set the email address as EMITTER and the RECEIVER (if more than one, separate with a comma).
+* **Line 4**: Instead of "#Component", insert the corresponding authentication key that is stored on the Raspberrys.
+* **Line 9-11**: Set the PASSWORD, the EMAILUSER and the HOST from your email address.
+* **Line 14-15**: Then set the email address as EMITTER and the RECEIVER (if more than one, separate with a comma).
 * (optional) Line 16-20: Customise the subject and the content of the email according to your preferences
 
 ***
