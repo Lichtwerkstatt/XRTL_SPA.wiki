@@ -2,7 +2,7 @@
 * The basis for the successful creation and linking of a component window is that the control element(s) it contains have already been created in the CtrlUnits folder, if not, follow the instructions in the following article.
 
 ***
-###  1. Creating a New Component Window File 
+###  I. Creating a New Component Window File 
 1. Create a new file in `/src/components/assembly` and give it a name with the extension `.js`.
 2. Copy the following code into the newly created file and adjust the respective imports in lines 1, 3. The name of the class must be adjusted in lines 5 and 30.
 
@@ -44,7 +44,7 @@ export default COPONENTCLASS; // Change the name of the class here as well
 * If the window is to contain other controls, these are inserted in line 21 as shown.
 
 ***
-### 2. To link the Newly Created Component Window in the Experiment File
+### II. To link the Newly Created Component Window in the Experiment File
 1. Open the experiment file located under the path `/src/components/experiment/EXPERIMENT`.
 2. Import the new component at the top of the file as shown below and change the component name accordingly:
 `import COMPONENT from "../../assembly/COMPONENT";`
@@ -63,7 +63,7 @@ export default COPONENTCLASS; // Change the name of the class here as well
 
 ***
 
-### 3. Adaptation of the controlId within the 3D Model
+### III. Adaptation of the controlId within the 3D Model
 * The controlIds assigned to the component in the experiment file must match those in the 3D model.
 * The 3D model file should usually be located under the following path `client/src/components/experiment/YourExperiment`, whereby `YourExperiment` must be adapted accordingly.
 * The 3D model is usually created with Blender, integrated and made interactive, how exactly this is done is explained in this [article](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Integration-Virtual-3D-Setup).
@@ -103,7 +103,7 @@ export default COPONENTCLASS; // Change the name of the class here as well
 ```
 
 ***
-### 4. Adaptation of the controlId within the 2D Model
+### IV. Adaptation of the controlId within the 2D Model
 * The controlIds assigned to the component in the experiment file must match those in the 2D model.
 * The 2D model file should usually be located under the following path `client/src/components/experiment/2DYourExperiment`, whereby `2DYourExperiment` must be adapted accordingly.
 * The 2D model is usually created by using an image or image stream as a background, on which hit boxes are placed. This is explained in more detail [here](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Create-and-Integrate-a-2D-VirtualLayer-with-Hitboxes).
