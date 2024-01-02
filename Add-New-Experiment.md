@@ -12,7 +12,7 @@ const YourExperiment= (props) => {
     <div>
        \\ Initialise in this container the component windows as followed
         {props.selected.has('') && (
-        <KOMPONENTNAME
+        <COMPONENTNAME
           title="" \\ Insert here the title in the header of the component window
           id={} \\ Insert here the unique controlId , which should match the one used within the 3D & 2D layer
           controlId={}
