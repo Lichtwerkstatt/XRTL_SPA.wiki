@@ -10,7 +10,7 @@ src
 │  │  └─ ComponentDescription <- Description texts of the optical components & experiment-specific texts
 │  ├─ Login <- Contains the login component and the associated CSS file
 │  └─ UI <- UI Elements
-│     ├─ CSS <- Cascading Style Sheets of the control elemnts, navigation bar and windows
+│     ├─ CSS <- Cascading Style Sheets of the control elements, navigation bar and windows
 │     ├─ CtrlUnits <- Control classes with control elements consisting of the templates
 │     ├─ experimentUI <- Important parts of the app (navigation bar, VirtualLayer, Window, etc.)
 │     ├─ templates <- Control element templates
