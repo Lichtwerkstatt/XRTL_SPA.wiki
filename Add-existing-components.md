@@ -6,7 +6,7 @@ To add existing components to the app, use the following file `/client/src/compo
 3. Insert the code at the desired position (preferably at the bottom, i.e. before `</div>`)
 4. Edit the properties of the component:
 > * Change the `title` (appears at the top of the component window)
-> * Adjust the element of the `componentList` to change the id
-> * `top` and `left` properties can be set indidually (are important for the placement of the window within the app)
+> * Adjust the element of the `componentList` to change the ID
+> * `top` and `left` properties can be set individually (define the initial placement of the window within the app)
 > * `rotation` properties should be set to 0
 5. That's it for this file!
