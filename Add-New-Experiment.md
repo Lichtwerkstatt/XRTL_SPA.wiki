@@ -13,10 +13,10 @@
 
 1. Open a new terminal in VS Code and redirect the server folder with `cd .\server\`
 2. Install all dependencies with `npm install` 
-3. Customise the `.env` file <br>
-* A sample file for the `.env` file can be found under `server/.env.template`.<br>
-* Copy the content of this file into a newly created file that only has the `.env` extension. (If the file is not visible, simply enable it in the menu bar under Display --> Show Hidden Info)<br>
-* Adapt the following lines:<br>
+3. Customise the `.env` file 
+* A sample file for the `.env` file can be found under `server/.env.template`.
+* Copy the content of this file into a newly created file that only has the `.env` extension. (If the file is not visible, simply enable it in the menu bar under Display --> Show Hidden Info)
+* Adapt the following lines:
 a. **Line 4:** Instead of "#Component", insert the corresponding authentication key that is stored on the microcontrollers (ESP32s).<br>
 b. **Line 9-11:** Set the PASSWORD, the EMAILUSER and the HOST from your email address. <br>
 c. **Line 14-15:** Then set the email address as EMITTER and the RECEIVER (if more than one, separate with a comma).<br>
