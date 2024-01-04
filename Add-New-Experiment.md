@@ -90,7 +90,7 @@ export default YourExperiment;
 
 ***
 
-#### Remove welcome window
+#### Remove Welcome Window
 * Remove line 70 in `client/src/components/UI/experimentUI/ExperimentUILayer.js`
 
 ***
