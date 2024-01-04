@@ -14,13 +14,13 @@
 1. Open a new terminal in VS Code and redirect the server folder with `cd .\server\`
 2. Install all dependencies with `npm install` 
 3. Customise the `.env` file <br>
-a. A sample file for the `.env` file can be found under `server/.env.template`.
-nbsp b. Copy the content of this file into a newly created file that only has the `.env` extension. (If the file is not visible, simply enable it in the menu bar under Display --> Show Hidden Info)
-> c. Adapt the following lines:
-> d. Line 4: Instead of "#Component", insert the corresponding authentication key that is stored on the microcontrollers (ESP32s).
-> e. Line 9-11: Set the PASSWORD, the EMAILUSER and the HOST from your email address.
-> f. Line 14-15: Then set the email address as EMITTER and the RECEIVER (if more than one, separate with a comma).
-> g. (optional) Line 16-20: Customise the subject and the content of the email according to your preferences
+* A sample file for the `.env` file can be found under `server/.env.template`.<br>
+* Copy the content of this file into a newly created file that only has the `.env` extension. (If the file is not visible, simply enable it in the menu bar under Display --> Show Hidden Info)<br>
+a. Adapt the following lines:<br>
+b. Line 4: Instead of "#Component", insert the corresponding authentication key that is stored on the microcontrollers (ESP32s).<br>
+c. Line 9-11: Set the PASSWORD, the EMAILUSER and the HOST from your email address. <br>
+d. Line 14-15: Then set the email address as EMITTER and the RECEIVER (if more than one, separate with a comma).<br>
+e. (optional) Line 16-20: Customise the subject and the content of the email according to your preferences<br>
 4. Start the server with node `server.js` or `serverWithACcessCode.js`
 * The former is used if no AccessCode is required to establish a connection to the server
 * The second should be started if an access code is to be entered during the login process, whereupon a connection to the server can be established if the authentication with the server was successful.
