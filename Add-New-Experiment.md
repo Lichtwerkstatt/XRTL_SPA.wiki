@@ -1,4 +1,4 @@
-### I. Branch creation, repository cloning & first launch of the React app
+### I. Branch Creation, Repository Cloning & First Launch of the React App
 1. Create new branch based on the branch `main`
 2. Open VS Code and clone repository with `git clone https://github.com/Lichtwerkstatt/XRTL_SPA.git`
 3. Select new branch under Source Control -> ... -> Checkout to...
@@ -8,8 +8,8 @@
 
 ***
 
-### II. Local server start
-* More information about Nodemailer 
+### II. Local Server Start
+* More information about (Nodemailer)[https://nodemailer.com/about/]
 
 1. Open a new terminal in VS Code and redirect the server folder with `cd .\server\`
 2. Install all dependencies with `npm install` 
@@ -27,3 +27,47 @@ d. (optional) **Line 16-20:** Customise the subject and the content of the email
 * In addition, the access codes are sent by email to the recipients defined within the `.env` file
 
 ***
+### III. Adaptation of the experiment file
+1. Create a new folder with the name of the experiment within the experiment folder under `client/src/components/experiment/`
+2. A new file with the name of the experiment and the extension `.js` should then be created within this new folder 
+3. Insert the following code:
+```javascript
+/**
+ * Experiment Setup Component
+ *
+ * @description Within this React component, all experiment components are intialised and the renderings of their windows, if selected, are handled.
+ * In addition, important variables are passed to the individual components.
+ *
+ * @param {Set} selected - Set contains the controlIds of the component windows that are currently opened/rendered
+ * 
+ * @example 
+          {props.selected.has(// general controlId) && ( // handles the renderings of the window, if the variable selected includes the controlId 
+          <COMPONENT  
+          title= // Title within the topper of the component window
+          id={// general controlId of the component}
+          controlIdTop={// controlId for the upper stepper motor}
+          controlIdBottom={// controlId for the lower stepper motor}
+          top={// Positioning at the height of the window}
+          left={// Positioning at the width of the window}
+        />
+        )}
+ *
+ * @returns {React.ReactElement} Experiment setup component
+ */
+
+const YourExperiment = (props) => {
+    return (
+        <div>
+        </div>
+    );
+};
+export default YourExperiment;
+```
+4. Creation of the components occurring within the experiment in the experiment file 
+* If a completely new component is to be created, follow the instructions under (here)[https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Add-New-Component-Window] from **step I**.
+* If a component with a window already exists within the assembly folder under `client/src/components/assembly`, then follow the instructions under (here)[https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Add-New-Component-Window] from **step II**.
+5. After all components within the experiment file have been initialised, the 3D model of the experiment must be inserted within the folder under `client/src/components/experiment/YourExperiment`
+* More information can be found in this (article)[https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Integration-Virtual-3D-Setup]
+
+***
+
