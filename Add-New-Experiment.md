@@ -71,3 +71,30 @@ export default YourExperiment;
 
 ***
 
+### IV. Linking the New Experiment File and 3D Model
+1. Open the file `client/src/components/UI/experimentUI/VirtualLayer.js` and update the path of the 3D model (line 1) 
+2. In **client/src/components/UI/experimentUI/ExperimentUILayer.js** update the path to the experiment file (line 1) 
+
+***
+### V. Further Adjustments
+#### Login Window
+* Within the folder `client/src/components/Login` there are two files (`Login.js` & `LoginWithAccessCode.js`)
+* To change the window to the one with AccessCode go to `client/src/App.js` and import in line 8 instead of `./components/Login/Login` `./components/Login/LoginWithAccessCode`
+
+***
+
+#### Changing the Connection of the Local Running Server
+* After the desired login window has been selected, the server address to which the client is to establish a connection can now be adjusted. By default, `http://localhost:3000` is selected, under which the server can be found when it has been started as described in II.
+* In line 21 of the `client/src/components/Login/Login.j`s or `client/src/components/Login/LoginWithAccessCode.js` file, further addresses can be added or the localhost one can be replaced 
+* If further addresses are added, the 0 in `setConnection(connectionOption[0].title)` in line 43 must be replaced accordingly
+
+***
+
+#### Remove welcome window
+* Remove line 70 in `client/src/components/UI/experimentUI/ExperimentUILayer.js`
+
+***
+
+#### Edit Manual Window 
+* Manual can be edited under `client/src/components/experiment/ComponentDescription/ManualWindowContent.js`
+* If new paragraphs have been added, the length must be adjusted within the `<Stepper />`
