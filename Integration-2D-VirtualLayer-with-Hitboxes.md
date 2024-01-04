@@ -1,8 +1,8 @@
-* This article describes the creation and integration of a 2D VirtualLayer that uses an image or image stream as the background of the Recat app.
-* Hitboxes are placed on the background and clicking on them opens the corresponding component window. 
+* This article describes the creation and integration of a 2D VirtualLayer that uses an image or image stream as the background of the React app.
+* Hitboxes are placed in the background, clicking on them opens the corresponding component window. 
 * This requires the react-img-mapper library, which needs an image as a source on which the hitboxes are placed.
 * If there is no server connection, the hitboxes are projected onto the imported image of the experiment.
-* If there is a server connection, an image with a transparent background (can be downloaded [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/media/Transparent.png)) is used as the source for react-img-mapper, as the image stream of the ESP32 cam cannot be used as a source. Instead, the ESP32 cam stream is placed behind the transparent image with the hitboxes and can be viewed in full.
+* If there is a server connection, a transparent image (can be downloaded [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/media/Transparent.png)) is used as the source for react-img-mapper, as the image stream of the ESP32 cam cannot be used as a source. Instead, the ESP32 cam stream is placed behind the transparent image with the hitboxes.
 ***
 ## Folder Structure after Integration of the 2D VirtualLayer with Hitboxes
 * The complete structure of the folders can be seen [here](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Project-Structure).
@@ -28,7 +28,7 @@ src
 2. Create a new subdirectory under `/src/components/experiment` that will contain all the files for the 2D VirtualLayer with hitboxes.
 3. In the newly created folder, create two more folders named `media` and `CSS`.
 4. Insert the following into the `media` folder:<br>
-     a. Image of the experiment from above (in jgp or png format)<br>
+     a. Image of the experiment from above (in .jpg or .png format)<br>
      b. And if required a transparent image (see [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/media/Transparent.png))
 5. Create a new file in the `CSS` folder and insert the following code: 
 ```css
@@ -54,7 +54,7 @@ src
 ## What to do in the Newly Created 2D VirtualLayer File
 * If in doubt, you can find an example [here](https://github.com/Lichtwerkstatt/XRTL_SPA/blob/MichelsonSimple/client/src/components/experiment/2D%20Model/2D_MI_Overlay.js).
 * The website of the react-img-mapper library can be found at this [link](https://github.com/img-mapper/react-img-mapper)
-* Paste the following code into the file and modify it as appropriate (line 2, 3, 6 and 30):
+* Paste the following code into the file and modify it as appropriate (lines 2, 3, 6 and 30):
 ```javascript
 import ESPCam from "../../UI/templates/ESPCam";
 import OfflineModel from "./media/ImageOfTheExperimentFromAbove"; // Change filename
@@ -83,9 +83,9 @@ const Overlay = (props) => {
     let MAP = {
         name: "MI_Simple_imagemap",
         areas: [
-             // Define here all hitboxes in form of the example giving below
-            // the controlIds have to match be the one used within the client/src/components/experiment/YourExperiment / YourExperiment.js
-            { controlId: "CONTROLID", shape: "rect", coords: [380, 0, 1100, 100], desc: 'DECRIPTION' },
+            // Define here all hitboxes in the form of the example given below
+            // The controlIds have to match the one used within the client/src/components/experiment/YourExperiment / YourExperiment.js
+            { controlId: "CONTROLID", shape: "rect", coords: [380, 0, 1100, 100], desc: 'DESCRIPTION' },
         ]
     };
 
