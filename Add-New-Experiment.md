@@ -13,7 +13,7 @@
 
 1. Open a new terminal in VS Code and redirect the server folder with `cd .\server\`
 2. Install all dependencies with `npm install` 
-3. Customise the `.env` file \newline
+3. Customise the `.env` file <br>
 \nbsp a. A sample file for the `.env` file can be found under `server/.env.template`.
 nbsp b. Copy the content of this file into a newly created file that only has the `.env` extension. (If the file is not visible, simply enable it in the menu bar under Display --> Show Hidden Info)
 > c. Adapt the following lines:
