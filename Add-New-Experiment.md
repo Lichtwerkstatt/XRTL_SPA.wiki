@@ -64,10 +64,10 @@ const YourExperiment = (props) => {
 export default YourExperiment;
 ```
 4. Creation of the components occurring within the experiment in the experiment file 
-* If a completely new component is to be created, follow the instructions under (here)[https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Add-New-Component-Window] from **step I**.
-* If a component with a window already exists within the assembly folder under `client/src/components/assembly`, then follow the instructions under (here)[https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Add-New-Component-Window] from **step II**.
+* If a completely new component is to be created, follow the instructions under [here](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Add-New-Component-Window) from **step I**.
+* If a component with a window already exists within the assembly folder under `client/src/components/assembly`, then follow the instructions under [here](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Add-New-Component-Window) from **step II**.
 5. After all components within the experiment file have been initialised, the 3D model of the experiment must be inserted within the folder under `client/src/components/experiment/YourExperiment`
-* More information can be found in this (article)[https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Integration-Virtual-3D-Setup]
+* More information can be found in this [article](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Integration-Virtual-3D-Setup)
 
 ***
 
