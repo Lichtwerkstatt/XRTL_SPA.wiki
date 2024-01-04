@@ -1,5 +1,5 @@
 * This article describes how to create a new component window and link it to the corresponding 3D component and hitbox of the 2D model.
-* The basis for the successful creation and linking of a component window is that the control element(s) it contains have already been created in the CtrlUnits folder, if not, follow the instructions in the following article.
+* The basis for the successful creation and linking of a component window is that the control element(s) it contains have already been created in the CtrlUnits folder, if not, do this by following the instructions in the following [article](https://github.com/Lichtwerkstatt/XRTL_SPA/wiki/Creation-of-a-new-Control-Element).
 
 ***
 ###  I. Creating a New Component Window File 
