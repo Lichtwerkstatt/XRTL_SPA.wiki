@@ -47,7 +47,7 @@ The commands and their benefits are listed below.
 # Clone GitHub Repository
 1. Clone GitHub repository after Git has been successfully installed with the command: <br>
 `git clone https://github.com/Lichtwerkstatt/XRTL_SPA.git`
-2. Change the Folder with: cd XRTL_SPA
+2. Change the Folder with: `cd XRTL_SPA`
 3. Change the branch within the repository with:
 `git checkout NAME` <br>
 If the name of the branch is not known, all branch names can be displayed with `git branch -a`
