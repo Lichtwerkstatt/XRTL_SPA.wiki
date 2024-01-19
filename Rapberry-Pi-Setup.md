@@ -55,16 +55,16 @@ If the name of the branch is not known, all branch names can be displayed with `
 ***
 
 # Installing the Dependencies of the Server
-1. Navigate with `cd` to the working directory where the folder XRTL is located.
+(1. Navigate with `cd` to the working directory where the folder XRTL is located.)
 2. Then navigate with `cd server` into the folder of the server.
 3. After that install or update the dependencies with `npm install`
 
 ***
 
 # Customisation of the Bash Script
-1. Navigate to the working directory where the folder XRTL is located.
+1. Navigate with `cd` to the working directory where the folder XRTL is located. (/home/xrtl/XRTL_SPA)
 2. Open the file `start_server.sh` to customise it.
-3. Apdate in line 4 and 15 the corresponding file paths.
+3. Apdate in line 4 and 15 the corresponding file paths. (/home/xrtl/XRTL_SPA/server AND /home/xrtl/XRTL_SPA/client/build/.)
 4. Save the file and close the editor. 
 5. Move this file to the home directory of the Raspberry Pi so that when you change it, it does not cause a conflict when the repository is pulled and the server can be started more quickly.
 
